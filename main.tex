@@ -1,0 +1,646 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={An exponential Neumann--Dirichlet index shift on arbitrary bounded open sets},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Spectral inequalities for the Laplacian}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\skip\footins}{22pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{An exponential Neumann--Dirichlet index shift\\on arbitrary bounded open sets}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+On every nonempty bounded open set in $\R^d$ with $d\ge30$, at least
+$k+\lceil d\exp((d-30)/32)\rceil$ Neumann min--max levels of the Laplacian
+lie at or below the $k$th Dirichlet eigenvalue, for every $k\ge1$.
+In all dimensions $d\ge2$ the shift is at least $\lceil\exp((d-30)/32)\rceil$,
+which proves Filonov's exponential shift conjecture. We require no
+compactness of the Neumann form embedding. Pairing two chords of the
+frequency sphere with the same difference vector lets us bound a
+spherical mean square of the Fourier transform of the indicator of the
+set. A truncated quadratic multiplier bounds its low-frequency mass from below.
+\end{abstract}
+
+\section{The index shift}
+
+How many Neumann levels lie at or below the $k$th Dirichlet eigenvalue
+of the same set? The inclusion of the form domains gives at least $k$.
+We seek a lower bound for the excess that depends only on the dimension.
+
+Let $\Omega\subset\R^d$ be nonempty, bounded and open, with $d\ge2$.
+Write $\lambda_j$ and $\mu_j$ for the values of
+\[
+ \inf_{\substack{L\subset V\\ \dim L=j}}\ \sup_{0\ne u\in L}
+ \frac{\int_\Omega|\nabla u|^2\dd x}{\int_\Omega |u|^2\dd x},
+ \qquad j=1,2,\ldots,
+\]
+with $V=H^1_0(\Omega)$ and $V=H^1(\Omega)$, respectively.
+Here $H^1_0(\Omega)$ is the closure of $C_c^\infty(\Omega)$ in $H^1(\Omega)$.
+We count multiplicities and start with $\mu_1=0$. The levels are finite
+by testing on disjoint balls in $\Omega$. We impose no connectivity or
+boundary regularity assumptions.
+
+\begin{theorem}\label{thm:main}
+If $d\ge30$, then for every integer $k\ge1$,
+\[
+ \mu_{k+\lceil d\exp((d-30)/32)\rceil}\le\lambda_k .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+For every $d\ge2$ and every integer $k\ge1$,
+\[
+ \mu_{k+\lceil\exp((d-30)/32)\rceil}\le\lambda_k .
+\]
+\end{corollary}
+
+In the setting of compact embedding $H^1(\Omega)\hookrightarrow L^2(\Omega)$,
+Filonov~\cite[Conjecture~1.5]{F} asked whether
+\[
+ \Psi(d,k,\Omega)=\#\{j:\mu_j\le\lambda_k\}-k
+ \ \ge\ C_* e^{\alpha_*d}
+\]
+for two absolute positive constants. Corollary~\ref{cor:all} gives
+$C_*=e^{-30/32}$ and $\alpha_*=1/32$. In dimensions $2\le d<30$
+the corollary gives one step. In particular, we do not obtain a shift
+of $d$ for arbitrary open sets in dimensions $3$ through $29$.
+
+Friedlander~\cite{Fr} proved the one-step comparison, for which
+Filonov~\cite{Fone} gave a plane-wave proof. For convex domains Levine and
+Weinberger~\cite{LW} proved a shift of $d$. Filonov proved a bound of
+order $(e/2)^d$ for every $k$ on convex domains and, more generally,
+on domains contained in a layer of width $(d!\,|\Omega|)^{1/d}$
+\cite[Theorems~1.4 and~3.5]{F}. Without the layer condition his
+Theorem~1.1 treats $k=1,2$. For $k=1$, Le~\cite{Le} obtained
+$\mu_{d+1}<\lambda_1$ on arbitrary bounded open sets.
+In the plane, Li, Tang, Wang and Zhang~\cite{LTWZ} proved
+$\mu_{k+2}<\lambda_k$ on bounded Lipschitz open sets.
+Growth of the shift with $k$ on a fixed domain is studied
+in~\cite{FG,FS}.
+
+\paragraph{Idea of the proof.}
+At a fixed energy, solutions of the Helmholtz equation supply extra
+Neumann trial functions~\cite{Fone,FS}. Safarov~\cite[\S2.3]{S}
+studied the corresponding integral operator on the frequency sphere
+using chords of fixed length. The difficulty is to control the number of
+extra directions uniformly in the shape of $\Omega$. Even at a fixed
+radius the Fourier transform of its indicator may vary with direction
+and may vanish in some directions.
+
+We pair two chords with the same oriented difference. The product of
+the two kernel moduli then contains the \emph{square} of the Fourier
+modulus in a single direction. Averaging gives just the spherical mean
+square that occurs in Plancherel's formula. If the shift were too small,
+this mean square would give too little mass near the origin. The
+low Dirichlet modes force mass there through the trace of the square
+of a compressed Fourier multiplier. Related uses of concentration
+operators, positive parts of quadratic multipliers and Fourier overlap
+integrals in one-sided estimates can be found in~\cite{Bl,Ta,WX}.
+
+\section{Variational reduction}\label{sec:reduction}
+
+We use complex spaces with inner products linear in the first variable.
+For either of the two closed gradient forms, the spectral projection of
+its self-adjoint operator onto $[0,t)$ has range in the form domain.
+Every nonzero vector in this range has Rayleigh quotient less than $t$.
+Conversely, the projection is injective on any subspace with this property,
+since on the orthogonal complement the quotient is at least $t$.
+Thus the $j$th level is below $t$ precisely when the projection has rank
+at least $j$, by compactness of the unit sphere of a finite-dimensional
+trial space. The projections commute with conjugation, so their complex
+ranges are the complexifications of their real parts. This proves that
+real and complex min--max levels agree, even at accumulation points.
+
+Suppose that $\lambda_k<\mu_{k+G}$ for a positive integer $G$. Take
+$t$ strictly between these levels and outside the Dirichlet spectrum.
+The latter is positive and discrete by zero extension into a box,
+Poincar\'e's inequality and Rellich compactness. The dilation
+$y=\sqrt t\,x$ identifies both form domains with the corresponding
+spaces on $\sqrt t\,\Omega$ and divides both quotients by $t$.
+Keeping the notation $\Omega$ for the rescaled set, we have
+\[
+ \lambda_k<1<\mu_{k+G}.
+\]
+Let $\mathcal D$ be the span of the Dirichlet modes below $1$ and
+$m=\dim\mathcal D\ge k$. Set
+\[
+ B(u,v)=\frac{1}{|\Omega|}\int_\Omega
+ (u\overline v-\nabla u\cdot\overline{\nabla v})\dd x,
+ \qquad E_\xi(x)=e^{i\xi\cdot x}.
+\]
+The form $B$ is positive definite on $\mathcal D$. Every weak solution
+of $-\Delta u=u$ in $H^1(\Omega)$ is $B$-orthogonal to $H^1_0(\Omega)$,
+by testing first on $C_c^\infty(\Omega)$ and then using density.
+A space of such solutions on which $B$ is nonnegative therefore forms
+a direct sum with $\mathcal D$. The quotient on this sum is at most $1$,
+so its dimension is at most $k+G-1$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:all} assuming Theorem~\ref{thm:main}]
+For $G=1$ any plane wave $E_p$ with $|p|=1$ contradicts this dimension
+bound, since it solves the equation and $B(E_p,E_p)=0$. This proves
+the corollary for $2\le d<30$, where the ceiling is $1$. For $d\ge30$
+use Theorem~\ref{thm:main} and monotonicity in the index.
+\end{proof}
+
+For the rest of the proof take
+\[
+ d\ge30,\qquad g=d\exp((d-30)/32),\qquad G=\lceil g\rceil.
+\]
+In particular $G-1<g$ even at $d=30$. Let $\omega_d$ be the volume
+of the unit ball, and set
+\[
+ M=\frac{|\Omega|\omega_d}{(2\pi)^d},\qquad
+ P=\mathbf 1_{[0,1]}(-\Delta_N),\qquad n=\rank P .
+\]
+Here $P$ is the orthogonal projection in $L^2(\Omega)$ for the Neumann
+operator of the closed form. Its range has quotient at most $1$, so
+$n\le k+G-1$. We shall use
+\begin{equation}\label{eq:count}
+ \frac{2M}{d+2}\le n\le m+G-1.
+\end{equation}
+Indeed, the spectral subspaces of $P$ and $I-P$ are orthogonal for
+both the form and the $L^2$ inner product. Since $B$ is nonpositive on
+the second subspace in the form domain,
+\[
+ |\Omega|(1-|\xi|^2)=|\Omega|B(E_\xi,E_\xi)
+ \le |\Omega|B(PE_\xi,PE_\xi)\le\|PE_\xi\|_2^2.
+\]
+Integrate over $|\xi|<1$. The left side gives $2|\Omega|\omega_d/(d+2)$.
+Each member of an orthonormal basis of $\operatorname{ran}P$ contributes
+at most $(2\pi)^d$ on the right by Plancherel, with the convention
+\[
+ \widehat v(\xi)=(2\pi)^{-d/2}\int_{\R^d} e^{-ix\cdot\xi}v(x)\dd x .
+\]
+Here the zero extensions of the Neumann trial functions are used only
+in $L^2(\R^d)$.
+
+\section{Two parallel chords of the frequency sphere}
+
+Let $\sigma$ be probability surface measure on $S^{d-1}$. Define
+\[
+ F(z)=\frac{1}{|\Omega|}\int_\Omega E_z(x)\dd x,\qquad
+ \Phi(s)=\int_{S^{d-1}}|F(se)|^2\dd\sigma(e).
+\]
+By Plancherel for $\mathbf 1_\Omega$, the measure
+$|\Omega|(2\pi)^{-d}|F(z)|^2\dd z$ is a probability. Its image under
+$z\mapsto |z|$ is the probability measure
+\[
+ \mathrm{d}\nu(s)=d\,M s^{d-1}\Phi(s)\dd s,\qquad s>0 .
+\]
+We bound the density $\nu'$ in terms of the dimension of a space of
+Helmholtz solutions.
+
+\subsection{The positive spectral subspace}
+
+Consider the operator $K$ on $L^2(\sigma)$ with continuous Hermitian kernel
+\[
+ K(p,q)=(1-p\cdot q)F(p-q).
+\]
+This is the sphere operator of~\cite[(2.8)]{S} up to sign, normalization
+and Fourier convention. Indeed, the map
+\[
+ Sf=\int_{S^{d-1}} f(p)E_{-p}\dd\sigma(p)
+\]
+takes values in $H^1(\Omega)$ and solves $-\Delta Sf=Sf$ by
+differentiation under the integral. Direct expansion gives
+$\langle Kf,f\rangle=B(Sf,Sf)$. Viewed as a map into
+$L^2(\Omega,\mathrm{d}x/|\Omega|)$, $S$ is Hilbert--Schmidt.
+If $M_i$ denotes multiplication by $p_i$ on the sphere, then
+$K=S^*S-\sum_{i=1}^d M_iS^*SM_i$. Both terms have trace one,
+since $\sum_i p_i^2=1$.
+
+Write $K=K_+-K_-$ for the positive and negative parts, and put
+$r=\rank K_+$ and $H=\|K\|_{\HS}^2$. On the positive spectral
+subspace of $K$, the map $S$ is injective by the form identity, and its
+image adds directly to $\mathcal D$. The dimension bound of Section~\ref{sec:reduction}
+and Cauchy--Schwarz on the positive eigenvalues give
+\begin{equation}\label{eq:rank}
+ r\le k+G-1-m<g,\qquad
+ (\tr K_+)^2\le rH .
+\end{equation}
+
+\subsection{A spherical mean square}
+
+For a single chord of length $s$, the kernel modulus is
+$(s^2/2)|F(se)|$, where $e$ is the direction of the chord.
+To average its square we shall realize the same difference $se$ twice,
+while controlling the joint laws of the initial and terminal points
+separately.
+
+\begin{lemma}\label{lem:chords}
+For $0<s\le\sqrt2$,
+\begin{equation}\label{eq:chords}
+ \frac{s^4}{4}\Phi(s)\le 4(\tr K_+)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Eigenfunctions of $K$ with nonzero eigenvalue have continuous
+representatives by the integral equation. Since $K_+$ has finite rank,
+it has a continuous kernel, and so does $K_-=K_+-K$. Both kernels
+are positive semidefinite on every finite set of points. To see this,
+test the operators on linear combinations of cap indicators divided by
+their cap measures and let the radii tend to zero.
+
+Since $K(p,p)=0$, the two diagonals agree. Write
+$\tau(p)=K_+(p,p)=K_-(p,p)$. The finite spectral expansion gives
+$\int\tau\dd\sigma=\tr K_+$. Also $K(-p,-q)=\overline{K(p,q)}$, so
+$K$ commutes with the conjugate-linear involution
+$Jf(p)=\overline{f(-p)}$. Its positive part has the same symmetry,
+whence $\tau(-p)=\tau(p)$. Applying the two-point determinant inequality
+to each kernel gives
+\begin{equation}\label{eq:diagonal}
+ |K(p,q)|\le 2\sqrt{\tau(p)\tau(q)} .
+\end{equation}
+
+Let $(e,b,c)$ be a uniformly rotated orthonormal triple, and independently
+let $U$ have the law of $|x\cdot y|$ for independent $x,y$ of law
+$\sigma$. We want two chords whose corresponding endpoints have inner
+product $U$. Put
+\[
+ h=\frac{s^2}{4},\qquad z=\frac{U-h}{1-h},\qquad
+ b_1=b,\qquad b_2=zb+\sqrt{1-z^2}\,c .
+\]
+The restriction $h\le1/2$ ensures $-1\le z\le1$ even when $U=0$.
+The four unit vectors
+\[
+ p_i=\sqrt h\,e+\sqrt{1-h}\,b_i,\qquad
+ q_i=-\sqrt h\,e+\sqrt{1-h}\,b_i\qquad(i=1,2)
+\]
+satisfy $p_i-q_i=se$ and $p_1\cdot p_2=q_1\cdot q_2=h+(1-h)z=U$.
+
+For an independent fair sign $\varepsilon$, the pair
+$(p_1,\varepsilon p_2)$ has law $\sigma\otimes\sigma$. Indeed, it is
+rotation invariant and its inner product $\varepsilon U$ has the law
+of $x\cdot y$. These two properties determine the law of a pair,
+since pairs with any given inner product form a single orthogonal
+group orbit with a unique invariant probability. The same reasoning
+applies to $(q_1,\varepsilon q_2)$. Evenness of $\tau$ now gives
+\[
+ \E[\tau(p_1)\tau(p_2)]=\E[\tau(q_1)\tau(q_2)]=(\tr K_+)^2 .
+\]
+We use the sign only in these averages. For the original chords,
+\[
+ \begin{aligned}
+ \frac{s^4}{4}\Phi(s)
+ &=\E\bigl|K(p_1,q_1)K(p_2,q_2)\bigr|\\
+ &\le 4\bigl(\E[\tau(p_1)\tau(p_2)]\,
+             \E[\tau(q_1)\tau(q_2)]\bigr)^{1/2}
+ =4(\tr K_+)^2 ,
+ \end{aligned}
+\]
+by~\eqref{eq:diagonal} and Cauchy--Schwarz. No independence between
+the two pairs is needed.
+\end{proof}
+
+\subsection{The radial density}
+
+Write $x_+=\max\{x,0\}$ and set
+\[
+ W(s)=s^3(1-s^2/4)_+^{(d-3)/2},\qquad
+ \beta=\int W\dd\nu,\qquad
+ c_d=\frac{\Gamma(d/2)}{\sqrt\pi\,\Gamma((d-1)/2)} .
+\]
+For independent $p,q$ of law $\sigma$, the inner product $t=p\cdot q$
+has density $c_d(1-t^2)^{(d-3)/2}$ on $(-1,1)$ by spherical coordinates.
+Given $s=|p-q|$, the direction of $p-q$ is uniform. Substituting
+$t=1-s^2/2$ and $|\mathrm{d}t|=s\dd s$ in the squared kernel integral,
+we obtain
+\[
+ H=\frac{c_d}{4}\int_0^2 s^{d+2}(1-s^2/4)^{(d-3)/2}\Phi(s)\dd s
+   =\frac{c_d\beta}{4dM}.
+\]
+Cauchy--Schwarz in the gamma integral gives
+$\Gamma(x+1/2)^2\le\Gamma(x)\Gamma(x+1)$ at $x=(d-1)/2$, so
+$c_d\le\sqrt{(d-1)/(2\pi)}<(2/5)\sqrt d$. The factor $dM$
+in the density of $\nu$ now cancels. By~\eqref{eq:rank}
+and~\eqref{eq:chords}, for $0<s\le\sqrt2$,
+\begin{equation}\label{eq:density}
+ \nu'(s)\le 16dM r Hs^{d-5}
+ =4r c_d\beta s^{d-5}\le L\beta s^{d-5},
+ \qquad L=\tfrac85g\sqrt d .
+\end{equation}
+
+\section{Low frequencies forced by Dirichlet modes}
+
+\subsection{Volume at the rescaled energy}
+
+The estimate~\eqref{eq:count} gives a lower bound for $m$ with an additive
+loss of $G-1$. We first show that the presence of even one Dirichlet
+mode below $1$ makes this loss small compared with $M/(d+2)$.
+
+\begin{lemma}\label{lem:volume}
+Under the assumed gap,
+\begin{equation}\label{eq:volume}
+ M>5g(d+2),\qquad \frac mM>\frac{9}{5(d+2)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $B_\rho$ be a ball of volume $|\Omega|$. We have
+$\lambda_1(B_\rho)\le\lambda_1(\Omega)<1$ by Schwarz rearrangement.
+Indeed, apply the P\'olya--Szeg\H{o} inequality to the modulus of a
+zero-extended test function in $C_c^\infty(\Omega)$. The rearrangement
+is supported in a smaller concentric closed ball, hence belongs to
+$H^1_0(B_\rho)$. Taking the infimum proves the comparison.
+
+To estimate $\lambda_1(B_1)$ from below, put $c=d/2-2$ and
+$u(x)=(1-|x|^2)\exp(-c|x|^2/2)$. For $v\in C_c^\infty(B_1)$, expansion
+and integration by parts give
+\[
+ \int_{B_1}|\nabla v|^2\dd x-
+ \int_{B_1}\frac{-\Delta u}{u}|v|^2\dd x
+ =\int_{B_1}u^2|\nabla(v/u)|^2\dd x .
+\]
+Writing $z=1-|x|^2$, we find
+\[
+ \frac{-\Delta u}{u}
+ =\frac{d^2}{2}-c^2-8+c^2z+\frac8z
+ \ge\frac{d^2}{2}-(c-\sqrt8)^2
+ >\frac{d^2}{4}+\frac72d .
+\]
+Indeed, replacing $\sqrt8$ by $5/2$ decreases the middle bound and
+still leaves an excess of $d-81/4>0$. Scaling the ball now gives
+$\rho^2>\lambda_1(B_1)>d^2/4+7d/2$.
+
+We record an elementary bound on the gamma factor in the ball volume.
+For $C_0(x)=\Gamma(x+1)e^x/x^{x+1/2}$,
+\[
+ \frac{C_0(x+1)}{C_0(x)}
+ =e(1+1/x)^{-x-1/2}<1\qquad (x>0),
+\]
+since $\int_x^{x+1}\mathrm{d}y/y>1/(x+1/2)$ by strict convexity.
+Both $C_0(1)^2=e^2$ and $C_0(3/2)^2=\pi e^3/9$ are less than $8$.
+Here we use $25/8<\pi<22/7$ and $8/3<e<68/25$.
+The latter bounds follow from the exponential series through $1/8!$
+with remainder at most $10/(9\cdot9!)$.
+The integer and half-integer cases thus give
+$\Gamma(d/2+1)<2\sqrt d\,(d/(2e))^{d/2}$. Consequently
+\[
+ M=\frac{\rho^d}{2^d\Gamma(d/2+1)^2}
+ >\frac{(4/3)^d(1+14/d)^{d/2}}{4d}.
+\]
+At $d=30$ this exceeds $5g(d+2)$, since
+$(4/3)^{30}(22/15)^{15}>20\cdot30^2\cdot32$.
+For real $d\ge30$ the logarithmic derivative of the last lower bound
+divided by $5g(d+2)$ is greater than
+\[
+ \frac14-\frac1{32}-\frac2d-\frac1{d+2}>0 .
+\]
+In fact $\log(4/3)>1/4$ and $(1+14/d)^d$ is increasing, both by
+$\log(1+x)>x/(1+x)$ for $x>0$. Finally~\eqref{eq:count} gives
+$m/M\ge 2/(d+2)-(G-1)/M$, proving the second inequality.
+\end{proof}
+
+\subsection{A truncated quadratic multiplier}
+
+For a Dirichlet mode, the energy is the second moment of its Fourier
+density. We therefore choose a multiplier affine in the squared
+frequency up to a cutoff. Squaring the compressed operator brings
+$|F|^2$ into the estimate.
+
+Let $R>0$ satisfy $R^2=1+4/d$ and set
+\[
+ f(\xi)=\frac{(R^2-|\xi|^2)_+}{R^2-1},\qquad
+ Tv=\sqrt f\,\widehat v,\qquad A_f=T^*T ,
+\]
+where $v\in L^2(\Omega)$ is extended by zero. The map
+$T:L^2(\Omega)\to L^2(\R^d)$ is Hilbert--Schmidt because
+$f$ is integrable and $|\Omega|<\infty$.
+If $v$ is a normalized Dirichlet eigenfunction of eigenvalue
+$\lambda<1$, its zero extension belongs to $H^1(\R^d)$.
+Plancherel gives $\int|\xi|^2|\widehat v(\xi)|^2\dd\xi=\lambda$, so
+\[
+ \langle A_fv,v\rangle
+ =\int f(\xi)|\widehat v(\xi)|^2\dd\xi
+ \ge\frac{R^2-\lambda}{R^2-1}>1.
+\]
+Summing over an orthonormal eigenbasis $v_1,\ldots,v_m$ of $\mathcal D$,
+\[
+ m<\sum_{i=1}^m|\langle A_fv_i,v_i\rangle|^2
+ \le\tr(A_f^2)=\|TT^*\|_{\HS}^2 .
+\]
+The kernel of $TT^*$ is
+$|\Omega|(2\pi)^{-d}\sqrt{f(\xi)f(\eta)}F(\eta-\xi)$.
+In its squared integral use $z=\eta-\xi$ and $\zeta=(\xi+\eta)/2$,
+a change of variables of absolute Jacobian one. One factor of
+$|\Omega|(2\pi)^{-d}$ combines with $|F(z)|^2\dd z$ to give the
+probability whose radial image is $\nu$. Since $f$ is radial,
+the integral in $\zeta$ depends only on $s=|z|$. Thus, with $e_1$
+the first coordinate vector,
+\begin{equation}\label{eq:trace}
+ \frac mM<
+ \int\left[\frac1{\omega_d}\int_{\R^d}
+ f(\zeta+se_1/2) f(\zeta-se_1/2)\dd\zeta\right]\dd\nu(s).
+\end{equation}
+
+When both factors are positive, their product is at most the square
+of their arithmetic mean. Otherwise it is zero. In either case the
+product is bounded by $(R^2-|\zeta|^2-s^2/4)_+^2/(R^2-1)^2$.
+Since
+\[
+ d\int_0^1(1-r^2)^2r^{d-1}\dd r=\frac8{(d+2)(d+4)},
+\]
+the bracket in~\eqref{eq:trace} is at most $C\psi(s)$, where
+\[
+ \psi(s)=\left(1-\frac{ds^2}{4(d+4)}\right)_+^{(d+4)/2},
+ \qquad
+ C=\frac{8R^{d+4}}{(d+2)(d+4)(R^2-1)^2}
+ =\frac{dR^{d+2}}{2(d+2)} .
+\]
+Set $x=2/d$. The trapezoid bound for the convex integrand and
+$\log(1+t)<t$ for $t>0$ yield
+\[
+ \log(2C)=\int_0^2\frac{\mathrm{d}t}{1+xt}
+       +\log\left(1+\frac{x}{1+x}\right)
+ <1+\frac1{1+2x}+\frac{x}{1+x}<2 .
+\]
+It follows that $C<e^2/2<15/4$. Combining~\eqref{eq:volume}
+and~\eqref{eq:trace}, we conclude that
+\begin{equation}\label{eq:lower}
+ \int\psi\dd\nu>\frac{12}{25(d+2)} .
+\end{equation}
+
+\section{Comparison of the two radial averages}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The upper bound~\eqref{eq:density} for $\nu'$ still contains the unknown
+average $\beta=\int W\dd\nu$. We first apply it to $W$ itself, then to
+$\psi$. In each case we estimate only the excess over the value at a
+common radius. This subtraction will keep the coefficient of $\beta$
+small enough.
+
+Set
+\[
+ a=\frac{21}{20},\quad A=a^2=\frac{441}{400},\quad b=1-\frac A4,
+ \qquad \delta=d-4,\qquad j=\frac8{19}\delta .
+\]
+For each $w\in\{W,\psi\}$ we claim
+\begin{equation}\label{eq:power}
+ \frac{w(s)}{w(a)}\le
+ \begin{cases}
+ (a/s)^j,&0<s\le a,\\
+ 1,&s\ge a .
+ \end{cases}
+\end{equation}
+Indeed, on their positive intervals the logarithmic derivatives of
+$W$ and $\psi$ with respect to $\log s$ are respectively
+\[
+ 3-\frac{(d-3)s^2}{4-s^2},\qquad
+ -\frac{d(d+4)s^2}{4(d+4)-ds^2}.
+\]
+Both decrease. At $s=a$ both lie between $-j$ and $0$.
+For the first, put $\ell=A/(4-A)<8/19$ and note that
+$0<(d-3)\ell-3=\delta\ell-(3-\ell)<j$.
+For the second, clearing denominators reduces the lower bound to
+\[
+ (32-27A)d^2-44Ad-512>0.
+\]
+The left side is $839/20$ at $d=30$ and, after division by $d^2$,
+is increasing. Integrating the logarithmic derivatives from $s$ to $a$
+gives the first line of~\eqref{eq:power}. Monotonicity beyond $a$ gives
+the second, including the zero tails.
+
+Subtract $1$ inside the integral, using $\int\dd\nu=1$.
+By~\eqref{eq:power} the tail beyond $a$ is nonpositive.
+Since $a<\sqrt2$, the density bound~\eqref{eq:density} gives
+\begin{equation}\label{eq:excess}
+ \begin{aligned}
+ \frac{\int w\dd\nu}{w(a)}-1
+ &\le L\beta\int_0^a\bigl((a/s)^j-1\bigr)s^{\delta-1}\dd s\\
+ &=\frac{L\beta a^\delta}{\delta}\frac{j}{\delta-j}
+ =\frac8{11}Z\,\frac{\beta}{W(a)},\\
+ Z&=\frac{La^\delta W(a)}{\delta}
+   =\frac{8g\sqrt d\,a^{d-1}b^{(d-3)/2}}{5(d-4)} .
+ \end{aligned}
+\end{equation}
+Here $j<\delta$ ensures integrability. At $d=30$, direct comparison
+of rational numbers gives
+\[
+ Z^2=\frac{64\cdot30^3}{25\cdot26^2}A^{29}b^{27}
+ <\left(\frac{11}{20}\right)^2,\qquad
+ \psi(a)=\left(1-\frac{30A}{136}\right)^{17}<\frac9{1000}.
+\]
+The first estimate persists for real $d\ge30$, since
+\[
+ (\log Z)'
+ =\frac1{32}+\frac3{2d}-\frac1{d-4}+\frac12\log(Ab)
+ <\frac1{32}+\frac3{60}+\frac{Ab-1}2<0.
+\]
+Thus $(8/11)Z<2/5$. Taking $w=W$ in~\eqref{eq:excess} gives
+$\beta/W(a)\le1+(2/5)\beta/W(a)$, and hence $\beta/W(a)\le5/3$.
+Taking $w=\psi$ in the same inequality yields
+\[
+ \int\psi\dd\nu\le\frac53\psi(a).
+\]
+Finally $(d+2)\psi(a)$ decreases for $d\ge30$. With $y=dA/[4(d+4)]$
+and $y'=A/(d+4)^2$, its logarithmic derivative is
+\[
+ \frac1{d+2}+\frac12\log(1-y)-\frac{(d+4)y'}{2(1-y)}
+ <\frac1{d+2}-\frac{dA}{8(d+4)}<0 .
+\]
+Using the strict estimate for $\psi(a)$ at $30$, we obtain
+\[
+ (d+2)\int\psi\dd\nu<32\cdot\frac53\cdot\frac9{1000}
+ =\frac{12}{25},
+\]
+contrary to~\eqref{eq:lower}.
+\end{proof}
+
+\paragraph{Arithmetic checks.}
+The companion script checks the rational comparisons at $d=30$ and
+selected algebraic identities in Sections~3--5. The proof above is analytic
+and independent of these computations.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+
+\bibitem{Bl}
+L. Blanchi (sponsor),
+\emph{Lower bounds for Dirichlet eigenvalues by transverse Fourier multipliers},
+\hexagon{2612.03994} (2026).
+
+\bibitem{Fone}
+N. Filonov,
+\href{https://doi.org/10.1090/S1061-0022-05-00857-5}{\emph{On an inequality between Dirichlet and Neumann eigenvalues for the Laplace operator}},
+St. Petersburg Math. J. \textbf{16} (2005), no.~2, 413--416.
+
+\bibitem{F}
+N. D. Filonov,
+\emph{Inequalities between Dirichlet and Neumann eigenvalues in large dimensions},
+\arxiv{2606.30120} (2026).
+
+\bibitem{FG}
+P. Freitas and M. Gama,
+\emph{On the (growing) gap between Dirichlet and Neumann eigenvalues},
+\arxiv{2405.18079} (2025).
+
+\bibitem{Fr}
+L. Friedlander,
+\href{https://doi.org/10.1007/BF00375590}{\emph{Some inequalities between Dirichlet and Neumann eigenvalues}},
+Arch. Rational Mech. Anal. \textbf{116} (1991), no.~2, 153--160.
+
+\bibitem{Le}
+L. V. H. Le,
+\emph{The first Levine--Weinberger threshold $\mu_{d+1}<\lambda_1$ on every bounded open set in $\R^d$},
+\hexagon{2612.06289} (2026).
+
+\bibitem{LW}
+H. A. Levine and H. F. Weinberger,
+\href{https://doi.org/10.1007/BF00279862}{\emph{Inequalities between Dirichlet and Neumann eigenvalues}},
+Arch. Rational Mech. Anal. \textbf{94} (1986), no.~3, 193--208.
+
+\bibitem{LTWZ}
+Y. Li, Q. Tang, Z. Wang and H. Zhang,
+\emph{A sharp Dirichlet--Neumann eigenvalue comparison on planar Lipschitz open sets},
+\hexagon{2612.01672} (2026).
+
+\bibitem{S}
+Y. Safarov,
+\href{https://doi.org/10.1007/978-3-0348-0537-7_17}{\emph{Lower bounds for the counting function of integral operators}},
+in \emph{Operator Theory, Pseudo-Differential Equations, and Mathematical Physics},
+Oper. Theory Adv. Appl. \textbf{228}, Birkh\"auser, 2013, 343--354.
+\arxiv{1308.4078}.
+
+\bibitem{FS}
+Yu. G. Safarov and N. D. Filonov,
+\href{https://doi.org/10.1007/s10688-010-0039-5}{\emph{Asymptotic estimates of the difference between the Dirichlet and Neumann counting functions}},
+Funct. Anal. Appl. \textbf{44} (2010), no.~4, 286--294.
+
+\bibitem{Ta}
+T. Tanaka (sponsor),
+\emph{Universal Neumann eigenvalue counting bounds by transverse slicing and quadratic phase angles},
+\hexagon{2612.06610} (2026).
+
+\bibitem{WX}
+Y. Wang and H. Xie,
+\emph{Improved Berezin--Li--Yau bounds for Dirichlet eigenvalues via Fourier coupling and frequency concentration},
+\arxiv{2611.01741} (2026).
+
+\end{thebibliography}
+\end{document}
