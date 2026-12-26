@@ -10,15 +10,16 @@ authors:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "1.0.0"
+version: "v2.0.0"
 date-released: "2026-12-26"
+repository-code: "https://github.com/zxcipo753/exponential-neumann-dirichlet-index-shift"
 license: MIT
 keywords:
-  - Laplacian
-  - Neumann eigenvalues
-  - Dirichlet eigenvalues
-  - spectral inequalities
+  - Spectral geometry
+  - Laplacian eigenvalues
+  - Neumann–Dirichlet comparison
   - Fourier analysis
+  - Interval arithmetic
 preferred-citation:
   type: unpublished
   title: "An exponential Neumann–Dirichlet index shift on arbitrary bounded open sets"
@@ -33,3 +34,4 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-26"
+  version: "v2.0.0"

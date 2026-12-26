@@ -46,7 +46,7 @@ def chord(h, u):
 def sphere():
     hs = (Q(0), Q(1, 7), A / 4, Q(1, 2))
     us = (Q(0), Q(1, 5), Q(4, 5), Q(1))
-    check("Lemma 3: equal chords and both endpoint Gram matrices (16 cases)",
+    check("Equal chords and both endpoint Gram matrices (16 cases)",
           all(chord(h, u) for h in hs for u in us))
     check("Admissibility fails beyond the cutoff or with a signed input",
           not chord(Q(51, 100), 0) and not chord(Q(1, 2), -Q(1, 2)))
@@ -90,7 +90,7 @@ def volume():
         excess = Q(d*d, 2) - (c - Q(5, 2))**2 - Q(d*d, 4) - Q(7*d, 2)
         if radial != target or excess != d - Q(81, 4):
             raise AssertionError("unit ball potential")
-    check("Unit ball potential and strict margin in Lemma 4",
+    check("Unit ball potential and strict volume margin",
           D0 > Q(81, 4) and (Q(D0, 2) - 2)**2 > 8 > Q(5, 2)**2)
     d = D0
     lower = Q(4, 3)**d * (1 + Q(14, d))**(d // 2) / (4*d)

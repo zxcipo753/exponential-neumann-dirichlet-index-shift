@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering]{geometry}
+\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={An exponential Neumann--Dirichlet index shift on arbitrary bounded open sets},
@@ -10,7 +11,14 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathbf G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\BS}{\beta_*}
 \DeclareMathOperator{\rank}{rank}
 \newcommand{\R}{\mathbb R}
 \newcommand{\E}{\mathbb E}
@@ -32,15 +40,17 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-On every nonempty bounded open set in $\R^d$ with $d\ge30$, at least
-$k+\lceil d\exp((d-30)/32)\rceil$ Neumann min--max levels of the Laplacian
-lie at or below the $k$th Dirichlet eigenvalue, for every $k\ge1$.
-In all dimensions $d\ge2$ the shift is at least $\lceil\exp((d-30)/32)\rceil$,
-which proves Filonov's exponential shift conjecture. We require no
-compactness of the Neumann form embedding. Pairing two chords of the
-frequency sphere with the same difference vector lets us bound a
-spherical mean square of the Fourier transform of the indicator of the
-set. A truncated quadratic multiplier bounds its low-frequency mass from below.
+Let $\Omega$ be a nonempty bounded open set in $\R^d$. We prove that
+$\mu_{k+d}\le\lambda_k$ for every $d\ge6$ and every $k\ge1$, where
+$\mu_j$ are the Neumann min--max levels of the Laplacian and $\lambda_j$
+its Dirichlet eigenvalues. For $d\ge30$ we obtain the explicit
+shift $\lceil d\exp((d-30)/32)\rceil$. This gives the exponential lower
+bound conjectured by Filonov. Both estimates use a coupling of parallel
+chords of the frequency sphere. The high-dimensional proof is analytic.
+In dimensions six through twenty-nine we compare two spectral counts
+against the same radial Fourier measure and certify the resulting
+scalar inequalities by interval arithmetic. In dimensions four and
+five the shift by $d$ holds above explicit thresholds on $k$.
 \end{abstract}
 
 \section{The index shift}
@@ -52,15 +62,15 @@ We seek a lower bound for the excess that depends only on the dimension.
 Let $\Omega\subset\R^d$ be nonempty, bounded and open, with $d\ge2$.
 Write $\lambda_j$ and $\mu_j$ for the values of
 \[
- \inf_{\substack{L\subset V\\ \dim L=j}}\ \sup_{0\ne u\in L}
+ \inf_{\substack{L\subset\mathcal V\\ \dim L=j}}\ \sup_{0\ne u\in L}
  \frac{\int_\Omega|\nabla u|^2\dd x}{\int_\Omega |u|^2\dd x},
  \qquad j=1,2,\ldots,
 \]
-with $V=H^1_0(\Omega)$ and $V=H^1(\Omega)$, respectively.
+with $\mathcal V=H^1_0(\Omega)$ and $\mathcal V=H^1(\Omega)$, respectively.
 Here $H^1_0(\Omega)$ is the closure of $C_c^\infty(\Omega)$ in $H^1(\Omega)$.
 We count multiplicities and start with $\mu_1=0$. The levels are finite
-by testing on disjoint balls in $\Omega$. We impose no connectivity or
-boundary regularity assumptions.
+by testing on disjoint balls in $\Omega$. No connectivity, boundary
+regularity or compactness of the Neumann form embedding is assumed.
 
 \begin{theorem}\label{thm:main}
 If $d\ge30$, then for every integer $k\ge1$,
@@ -68,7 +78,6 @@ If $d\ge30$, then for every integer $k\ge1$,
  \mu_{k+\lceil d\exp((d-30)/32)\rceil}\le\lambda_k .
 \]
 \end{theorem}
-
 \begin{corollary}\label{cor:all}
 For every $d\ge2$ and every integer $k\ge1$,
 \[
@@ -77,49 +86,85 @@ For every $d\ge2$ and every integer $k\ge1$,
 \end{corollary}
 
 In the setting of compact embedding $H^1(\Omega)\hookrightarrow L^2(\Omega)$,
-Filonov~\cite[Conjecture~1.5]{F} asked whether
+Filonov~\cite[Conjecture~1.5]{F} asked whether there are absolute
+constants $C_*,\alpha_*>0$ such that
 \[
  \Psi(d,k,\Omega)=\#\{j:\mu_j\le\lambda_k\}-k
- \ \ge\ C_* e^{\alpha_*d}
+ \ \ge\ C_* e^{\alpha_*d}.
 \]
-for two absolute positive constants. Corollary~\ref{cor:all} gives
-$C_*=e^{-30/32}$ and $\alpha_*=1/32$. In dimensions $2\le d<30$
-the corollary gives one step. In particular, we do not obtain a shift
-of $d$ for arbitrary open sets in dimensions $3$ through $29$.
+Corollary~\ref{cor:all} gives $C_*=e^{-30/32}$ and $\alpha_*=1/32$.
+For $2\le d<30$ its ceiling is just one. In much of this range the
+comparison can be strengthened.
 
-Friedlander~\cite{Fr} proved the one-step comparison, for which
-Filonov~\cite{Fone} gave a plane-wave proof. For convex domains Levine and
-Weinberger~\cite{LW} proved a shift of $d$. Filonov proved a bound of
-order $(e/2)^d$ for every $k$ on convex domains and, more generally,
-on domains contained in a layer of width $(d!\,|\Omega|)^{1/d}$
-\cite[Theorems~1.4 and~3.5]{F}. Without the layer condition his
-Theorem~1.1 treats $k=1,2$. For $k=1$, Le~\cite{Le} obtained
-$\mu_{d+1}<\lambda_1$ on arbitrary bounded open sets.
-In the plane, Li, Tang, Wang and Zhang~\cite{LTWZ} proved
-$\mu_{k+2}<\lambda_k$ on bounded Lipschitz open sets.
-Growth of the shift with $k$ on a fixed domain is studied
-in~\cite{FG,FS}.
+\begin{theorem}\label{thm:finite}
+If $6\le d\le29$, then for every integer $k\ge1$,
+\[
+ \mu_{k+d}(\Omega)\le\lambda_k(\Omega).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:dim}
+For every $d\ge6$ and every integer $k\ge1$,
+\[
+ \mu_{k+d}(\Omega)\le\lambda_k(\Omega).
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:finite} below dimension thirty. For $d\ge30$,
+the shift in Theorem~\ref{thm:main} is at least $d$ and the Neumann
+levels are nondecreasing.
+\end{proof}
+
+\paragraph{Related comparisons.}
+Friedlander~\cite{Fr} proved the one-step comparison for domains
+with $C^1$ boundary. Filonov~\cite{Fone} proved $\mu_{k+1}<\lambda_k$
+by a plane-wave argument under compactness of the Neumann embedding.
+Levine and Weinberger~\cite{LW} obtained the shift by $d$ on convex domains.
+Filonov~\cite[Theorems~1.4 and~3.5]{F} proved a lower bound of order
+$(e/2)^d$ for all $k$ on convex domains and more generally on domains
+contained in a layer of width $(d!\,|\Omega|)^{1/d}$. Without the
+layer condition his Theorem~1.1 treats $k=1,2$.
+Le~\cite[Theorem~1.1]{Le} proved $\mu_{d+1}<\lambda_1$ on arbitrary
+bounded open sets. In the plane, Li, Tang, Wang and Zhang~\cite[Theorem~1.1]{LTWZ}
+proved $\mu_{k+2}<\lambda_k$ on bounded Lipschitz open sets.
+
+A different question concerns growth in $k$ for a fixed domain
+\cite{FS,FG}. For example, Freitas and Gama~\cite[Theorem~2.1]{FG}
+obtain the shift $\lfloor C_\Omega k^{1-3/d}\rfloor$ for bounded
+Lipschitz domains in $d\ge4$. Without a uniform lower
+bound on $C_\Omega$ this estimate alone gives no positive shift at
+a prescribed index for all such domains.
+Corollary~\ref{cor:dim} gives the weak inequality. We do not address
+strictness in general. Proposition~\ref{prop:low} also gives a shift of two at
+every index in dimension five. The all-index comparison with
+shift $d$ in dimensions three through five is left undecided here.
 
 \paragraph{Idea of the proof.}
-At a fixed energy, solutions of the Helmholtz equation supply extra
-Neumann trial functions~\cite{Fone,FS}. Safarov~\cite[\S2.3]{S}
-studied the corresponding integral operator on the frequency sphere
-using chords of fixed length. The difficulty is to control the number of
-extra directions uniformly in the shape of $\Omega$. Even at a fixed
-radius the Fourier transform of its indicator may vary with direction
-and may vanish in some directions.
+At a fixed energy the Helmholtz equation supplies extra Neumann
+trial functions~\cite{Fone,FS}. Safarov~\cite[\S2.3]{S} studied the
+corresponding integral operator on the frequency sphere using chords of
+fixed length. Even at a single length, the Fourier transform of the
+indicator of $\Omega$ may vary greatly with direction. We pair two
+chords with the same oriented difference. Their kernel moduli then
+give the \emph{square} of the Fourier modulus in a common direction.
+Averaging produces exactly the radial probability in Plancherel's
+formula. A small index difference bounds its density on short chords.
 
-We pair two chords with the same oriented difference. The product of
-the two kernel moduli then contains the \emph{square} of the Fourier
-modulus in a single direction. Averaging gives just the spherical mean
-square that occurs in Plancherel's formula. If the shift were too small,
-this mean square would give too little mass near the origin. The
-low Dirichlet modes force mass there through the trace of the square
-of a compressed Fourier multiplier. Related uses of concentration
-operators, positive parts of quadratic multipliers and Fourier overlap
-integrals in one-sided estimates can be found in~\cite{Bl,Ta,WX}.
+In high dimensions the density bound alone leaves too little mass
+near the origin to accommodate the low Dirichlet modes. A truncated
+quadratic multiplier makes this precise in
+Sections~\ref{sec:high}--\ref{sec:compare}. The exponent $d-5$ in
+the density bound explains the difficulty in lower dimensions.
+In dimension six it gives only linear decay at the origin. We then
+use angular projections on parallel spheres, a signed multiplier for
+the derivative of the Dirichlet projection, and a transverse count
+of Neumann levels. Each estimate involves the same radial measure.
+The dependence of the Neumann count on this measure is particularly
+useful in dimension six. Sections~\ref{sec:angular}--\ref{sec:dual}
+give the argument, and Appendix~\ref{app:checks} gives the finite
+checks.
 
-\section{Variational reduction}\label{sec:reduction}
+\section{A common variational reduction}\label{sec:reduction}
 
 We use complex spaces with inner products linear in the first variable.
 For either of the two closed gradient forms, the spectral projection of
@@ -143,7 +188,7 @@ Keeping the notation $\Omega$ for the rescaled set, we have
 \[
  \lambda_k<1<\mu_{k+G}.
 \]
-Let $\mathcal D$ be the span of the Dirichlet modes below $1$ and
+Write $V=|\Omega|$. Let $\mathcal D$ be the span of the Dirichlet modes below $1$ and
 $m=\dim\mathcal D\ge k$. Set
 \[
  B(u,v)=\frac{1}{|\Omega|}\int_\Omega
@@ -164,23 +209,22 @@ the corollary for $2\le d<30$, where the ceiling is $1$. For $d\ge30$
 use Theorem~\ref{thm:main} and monotonicity in the index.
 \end{proof}
 
-For the rest of the proof take
+Let $\omega_d$ be the volume of the unit ball. Define
 \[
- d\ge30,\qquad g=d\exp((d-30)/32),\qquad G=\lceil g\rceil.
-\]
-In particular $G-1<g$ even at $d=30$. Let $\omega_d$ be the volume
-of the unit ball, and set
-\[
- M=\frac{|\Omega|\omega_d}{(2\pi)^d},\qquad
- P=\mathbf 1_{[0,1]}(-\Delta_N),\qquad n=\rank P .
+ M=\frac{V\omega_d}{(2\pi)^d},\qquad R_d=\frac{\omega_{d-1}}{\omega_d},
+ \qquad P=\mathbf 1_{[0,1]}(-\Delta_N),\qquad n=\rank P .
 \]
 Here $P$ is the orthogonal projection in $L^2(\Omega)$ for the Neumann
 operator of the closed form. Its range has quotient at most $1$, so
-$n\le k+G-1$. We shall use
+$n\le k+G-1$. Conversely, any trial space with quotient at most $1$
+injects under $P$ into its range. A nonzero form vector in the kernel
+of $P$ has spectral measure concentrated on $(1,\infty)$ and therefore
+has quotient strictly greater than $1$. In particular
 \begin{equation}\label{eq:count}
- \frac{2M}{d+2}\le n\le m+G-1.
+ k\le m\le n\le k+G-1,\qquad n-m\le G-1,\qquad n\ge\frac{2M}{d+2}.
 \end{equation}
-Indeed, the spectral subspaces of $P$ and $I-P$ are orthogonal for
+To see the last inequality, use plane waves of all frequencies below one.
+The spectral subspaces of $P$ and $I-P$ are orthogonal for
 both the form and the $L^2$ inner product. Since $B$ is nonpositive on
 the second subspace in the form domain,
 \[
@@ -196,7 +240,10 @@ at most $(2\pi)^d$ on the right by Plancherel, with the convention
 Here the zero extensions of the Neumann trial functions are used only
 in $L^2(\R^d)$.
 
-\section{Two parallel chords of the frequency sphere}
+\section{Two parallel chords of the frequency sphere}\label{sec:chords}
+
+From here on $d\ge4$. For a scalar function $f$ of a length, we use the
+notation $\avg{f}=\int f\dd\nu$ for the radial average defined below.
 
 Let $\sigma$ be probability surface measure on $S^{d-1}$. Define
 \[
@@ -207,7 +254,7 @@ By Plancherel for $\mathbf 1_\Omega$, the measure
 $|\Omega|(2\pi)^{-d}|F(z)|^2\dd z$ is a probability. Its image under
 $z\mapsto |z|$ is the probability measure
 \[
- \mathrm{d}\nu(s)=d\,M s^{d-1}\Phi(s)\dd s,\qquad s>0 .
+ \mathrm{d}\nu(s)=d\,M\,s^{d-1}\Phi(s)\dd s,\qquad s>0 .
 \]
 We bound the density $\nu'$ in terms of the dimension of a space of
 Helmholtz solutions.
@@ -232,13 +279,13 @@ $K=S^*S-\sum_{i=1}^d M_iS^*SM_i$. Both terms have trace one,
 since $\sum_i p_i^2=1$.
 
 Write $K=K_+-K_-$ for the positive and negative parts, and put
-$r=\rank K_+$ and $H=\|K\|_{\HS}^2$. On the positive spectral
-subspace of $K$, the map $S$ is injective by the form identity, and its
-image adds directly to $\mathcal D$. The dimension bound of Section~\ref{sec:reduction}
-and Cauchy--Schwarz on the positive eigenvalues give
+$r=\rank K_+$, $\theta=\tr K_+$ and $H=\|K\|_{\HS}^2$.
+On the positive spectral subspace of $K$, the map $S$ is injective
+by the form identity, and its image adds directly to $\mathcal D$.
+The projection argument of Section~\ref{sec:reduction} and
+Cauchy--Schwarz on the positive eigenvalues give
 \begin{equation}\label{eq:rank}
- r\le k+G-1-m<g,\qquad
- (\tr K_+)^2\le rH .
+ r\le n-m\le G-1,\qquad \theta^2\le rH .
 \end{equation}
 
 \subsection{A spherical mean square}
@@ -330,20 +377,36 @@ $t=1-s^2/2$ and $|\mathrm{d}t|=s\dd s$ in the squared kernel integral,
 we obtain
 \[
  H=\frac{c_d}{4}\int_0^2 s^{d+2}(1-s^2/4)^{(d-3)/2}\Phi(s)\dd s
-   =\frac{c_d\beta}{4dM}.
+   =\frac{c_d\beta}{4d\,M}.
 \]
-Cauchy--Schwarz in the gamma integral gives
-$\Gamma(x+1/2)^2\le\Gamma(x)\Gamma(x+1)$ at $x=(d-1)/2$, so
-$c_d\le\sqrt{(d-1)/(2\pi)}<(2/5)\sqrt d$. The factor $dM$
-in the density of $\nu$ now cancels. By~\eqref{eq:rank}
-and~\eqref{eq:chords}, for $0<s\le\sqrt2$,
+Since $F(0)=1$ and $F$ is continuous, $H>0$. To retain the exact
+trace in the smaller dimensions, set
+\[
+ \BS=\frac{4d\,M}{c_d}\,\theta^2\le r\beta .
+\]
+The factor $d\,M$ in the radial density cancels the one in $H$.
+By Lemma~\ref{lem:chords},
 \begin{equation}\label{eq:density}
- \nu'(s)\le 16dM r Hs^{d-5}
- =4r c_d\beta s^{d-5}\le L\beta s^{d-5},
- \qquad L=\tfrac85g\sqrt d .
+ \nu'(s)\le16d\,M\,\theta^2s^{d-5}
+ =4c_d\BS s^{d-5}\le4(G-1)c_d\beta s^{d-5}
+ \qquad(0<s\le\sqrt2).
 \end{equation}
 
-\section{Low frequencies forced by Dirichlet modes}
+\section{Low frequencies forced by Dirichlet modes}\label{sec:high}
+
+We first prove Theorem~\ref{thm:main}. Throughout this section and the
+next let
+\[
+ d\ge30,\qquad g=d\exp((d-30)/32),\qquad G=\lceil g\rceil .
+\]
+In particular $G-1<g$, including at $d=30$. Cauchy--Schwarz in the
+gamma integral gives $\Gamma(x+1/2)^2\le\Gamma(x)\Gamma(x+1)$ at
+$x=(d-1)/2$. Thus $c_d\le\sqrt{(d-1)/(2\pi)}<(2/5)\sqrt d$.
+In this range we shall use~\eqref{eq:density} in the form
+\[
+ \nu'(s)\le L\beta s^{d-5}\quad(0<s\le\sqrt2),\qquad
+ L=\tfrac85g\sqrt d .
+\]
 
 \subsection{Volume at the rescaled energy}
 
@@ -413,7 +476,7 @@ $\log(1+x)>x/(1+x)$ for $x>0$. Finally~\eqref{eq:count} gives
 $m/M\ge 2/(d+2)-(G-1)/M$, proving the second inequality.
 \end{proof}
 
-\subsection{A truncated quadratic multiplier}
+\subsection{A truncated quadratic multiplier}\label{sec:scalar}
 
 For a Dirichlet mode, the energy is the second moment of its Fourier
 density. We therefore choose a multiplier affine in the squared
@@ -482,7 +545,7 @@ and~\eqref{eq:trace}, we conclude that
  \int\psi\dd\nu>\frac{12}{25(d+2)} .
 \end{equation}
 
-\section{Comparison of the two radial averages}
+\section{Comparison of the two radial averages}\label{sec:compare}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
 The upper bound~\eqref{eq:density} for $\nu'$ still contains the unknown
@@ -568,22 +631,1242 @@ Using the strict estimate for $\psi(a)$ at $30$, we obtain
 contrary to~\eqref{eq:lower}.
 \end{proof}
 
-\paragraph{Arithmetic checks.}
-The companion script checks the rational comparisons at $d=30$ and
-selected algebraic identities in Sections~3--5. The proof above is analytic
-and independent of these computations.
+\section{Harmonic projections on parallel spheres}\label{sec:angular}
+
+We turn to Theorem~\ref{thm:finite}. Take $6\le d\le29$ and $G=d$
+in Section~\ref{sec:reduction}. A failure of the theorem would give
+\[
+ n-m\le d-1,\qquad \BS\le(d-1)\beta .
+\]
+We seek a lower bound for $n/M$ that exceeds our upper bound for
+$m/M$ by more than $(d-1)/M$. In dimensions six and seven we supplement
+\eqref{eq:density} with integral constraints obtained by projecting
+onto spherical harmonics. The construction uses parallel four-spheres.
+A variant on two-spheres will be useful in dimension five.
+
+\subsection{The cost of projecting the product kernel}
+
+Let $U_0$ have the law of the absolute inner product of two independent
+uniform points on $S^{d-1}$. Put $R^2=(1+U_0)/2$. Independently rotate
+a unit vector $e$ and a five-dimensional subspace of $e^\perp$ together
+by a uniform orthogonal transformation. For $b$ on the unit sphere
+$S^4$ of that subspace, put
+\[
+ p^\pm(b)=Rb\pm\sqrt{1-R^2}\,e .
+\]
+Differences within the two copies agree. Pointwise multiplication of
+the first restricted kernel by the conjugate of the second gives
+\[
+ \mathcal K(b,b')=
+ K(p^+(b),p^+(b'))\overline{K(p^-(b),p^-(b'))}
+ =\frac{s^4}{4}|F(R(b-b'))|^2,\qquad s=R|b-b'| .
+\]
+
+If the same copy were used twice, the diagonal bound would involve
+the unknown second moment of $\tau$. The separation of the copies
+makes its first moment sufficient. Indeed, expand $K=K_+-K_-$ in
+both factors. By the Schur product theorem the four product kernels
+before their signs are positive semidefinite. For any finite-rank
+orthogonal projection $Q$ on the probability sphere $S^4$, drop the
+two negative contributions to $\tr(Q\mathcal K Q)$ and bound each
+positive contribution by its full trace. The diagonal trace formula
+for continuous positive kernels gives
+\[
+ \tr(Q\mathcal K Q)
+ \le 2\int_{S^4}\tau(p^+(b))\tau(p^-(b))\dd\sigma_4(b),
+\]
+where $\sigma_4$ is probability surface measure. For each fixed $b$ the
+pair has inner product $U_0$. As in Lemma~\ref{lem:chords}, an independent
+change of sign of one endpoint together with evenness of $\tau$ gives
+\begin{equation}\label{eq:parallel}
+ \E\,\tr(Q\mathcal K Q)\le2\theta^2 .
+\end{equation}
+
+\subsection{The angular functions}
+
+For the projection onto spherical harmonics of degrees $0,\ldots,j$,
+the addition theorem gives the kernel $D_j(b\cdot b')$, where
+\[
+ D_j(v)=\sum_{\ell=0}^j
+ \left[\binom{\ell+4}{4}-\binom{\ell+2}{4}\right]P_\ell(v).
+\]
+An out-of-range binomial coefficient is zero. Here $P_0=1$, $P_1(v)=v$
+and the normalized Gegenbauer polynomials satisfy
+\[
+ (\ell+3)P_{\ell+1}(v)=(2\ell+3)vP_\ell(v)-\ell P_{\ell-1}(v)
+ \qquad(\ell\ge1).
+\]
+Set $\alpha=(d-3)/2$ and $p_j(x)=(1-x)D_j(1-2x)$. For $0<s<2$ let
+\[
+ \Lambda_j(s)=3\cdot2^{d-3}s^{8-d}
+ \int_0^{\min(1,4/s^2-1)}
+ \frac{v^\alpha}{(1+v)^{2\alpha}}\,
+ p_j\!\left(\frac{s^2(1+v)}4\right)\dd v ,
+\]
+and let $\Lambda_j=0$ for $s\ge2$. We claim that
+\begin{equation}\label{eq:angle}
+ \avg{\Lambda_j}\le 2\BS\le 2(d-1)\beta .
+\end{equation}
+
+To compute the trace in~\eqref{eq:parallel}, integrate $\mathcal K(b,b')$
+against $D_j(b\cdot b')$ in both variables. Conditional on $R$, the length
+$s$ has density
+$\frac34s^3R^{-4}(1-s^2/(4R^2))$ on $(0,2R)$ and $b\cdot b'=1-s^2/(2R^2)$.
+Rotation averages the Fourier square to $\Phi(s)$. Integrating next in
+$U_0=u$ with density $2c_d(1-u^2)^\alpha$ and dividing by $c_d/(4d\,M)$
+gives the $\nu$-average of
+\[
+ \frac32s^{8-d}\int_{\max(0,s^2/2-1)}^1
+ (1-u^2)^\alpha R^{-4}p_j\!\left(\frac{s^2}{4R^2}\right)\dd u .
+\]
+Now $v=(1-u)/(1+u)$ gives $R^{-4}\dd u=-2\dd v$ and
+$1-u^2=4v/(1+v)^2$. This proves~\eqref{eq:angle}. The trace argument
+allows $D_j$ to change sign.
+
+\section{A signed multiplier for the Dirichlet count}\label{sec:vector}
+
+The test of Section~\ref{sec:scalar} loses information when it replaces
+an overlap by a nonnegative upper bound. We now test a derivative of
+the spectral projection. The resulting vector multiplier can continue
+past the zero of the affine function used to estimate the energy.
+Its correlation at some displacements can be negative.
+The arguments of this section and the next hold for any $d\ge4$
+and any gain $G$ in Section~\ref{sec:reduction}.
+
+\subsection{A bound for the derivative}
+
+Take a real orthonormal Dirichlet eigenbasis $(u_i)$. With the functions
+extended by zero set
+\[
+ \Pi(x,y)=\sum_{i=1}^m u_i(x)u_i(y),\qquad
+ \delta=1-\frac1m\sum_{i=1}^m\lambda_i,\qquad
+ I=\sum_{i,j\le m}|\langle\nabla u_i,u_j\rangle|^2 .
+\]
+We use the coordinate trace identity of Harrell and Stubbe~\cite[Theorem~1, (4)]{HS}
+in the form exploited by Wang and Xie~\cite[Proposition~3.2]{WX},
+with the upper energy replaced by $1>\lambda_m$. For clarity, if
+$X$ denotes one coordinate and $X_{ij}=\langle Xu_i,u_j\rangle$, then
+\[
+ \sum_j(\lambda_j-\lambda_i)|X_{ij}|^2=1,\qquad
+ (\lambda_j-\lambda_i)X_{ij}=-2\langle\partial_X u_i,u_j\rangle .
+\]
+Indeed $Xu_i,X^2u_i\in H^1_0(\Omega)$ by boundedness. Expand the form
+of $Xu_i$ in the eigenbasis and subtract the weak equation tested
+against $X^2u_i$ to obtain the first identity. The form expansion has
+finite first moment. Testing the product equation for $Xu_i$ against
+$u_j$ gives the second.
+
+Multiply the first identity by $1-\lambda_i$ and sum over $i\le m$
+and all coordinates. After symmetrization, the terms with $j\le m$
+give $\frac12\sum_{X,i,j\le m}(\lambda_j-\lambda_i)^2|X_{ij}|^2=2I$,
+where the sum over $X$ runs over the coordinates. All terms with
+$j>m$ are nonnegative, so $I\le d\,m\delta/2$. Skew symmetry of the
+gradient matrix elements gives
+$\langle\nabla_x\Pi,\nabla_y\Pi\rangle=-I$. Consequently
+\begin{equation}\label{eq:derivative}
+ \left\|\frac{\nabla_x-\nabla_y}{2}\Pi\right\|_2^2
+ =\frac{m(1-\delta)+I}{2}
+ \le m b,\qquad b=\frac12+\frac{d-2}{4}\delta .
+\end{equation}
+
+\subsection{The test and its loss near zero}
+
+Choose $1<L<U<4$ with $A=L-1\le4/(d-2)$. The ideal radial vector
+would satisfy $\xi\cdot\G(\xi)=L-|\xi|^2$ in the cutoff ball. Such a
+vector is singular at zero. We remove the singularity by subtracting
+a polynomial square of small integral. Let $J(t)=\sum_{i=0}^N \gamma_i t^i$
+be a shifted Jacobi polynomial normalized by
+\[
+ \gamma_0=1,\qquad
+ \frac{\gamma_{i+1}}{\gamma_i}=\frac{(i-N)(i+N+d/2+1)}{(i+1)(i+1+d/2)}
+ \quad(0\le i<N).
+\]
+Define the polynomial $p$, the vector $\G$, and the loss $\varepsilon$ by
+\[
+ \begin{aligned}
+ p(t)&=\frac{L(1-J(t)^2)}{Ut}-1,&
+ \G(\xi)&=\xi\,p(|\xi|^2/U)\ind_{\{|\xi|^2\le U\}},\\
+ \varepsilon&=LU^{d/2}\frac d2\int_0^1t^{d/2-1}J(t)^2\dd t
+ =\frac{LU^{d/2}}{\binom{N+d/2}{N}^{\!2}} .
+ \end{aligned}
+\]
+The quotient at zero is removable. For the degrees used here the last
+equality follows by expanding the square and integrating each power,
+an exact rational check after cancelling $LU^{d/2}$. We have
+\[
+ \xi\cdot\G(\xi)\ge L-|\xi|^2
+       -LJ(|\xi|^2/U)^2\ind_{\{|\xi|^2\le U\}},
+\]
+with equality inside the cutoff and negative right side outside.
+
+For any unit vector $e$ define
+\[
+ C_{\G}(s)=\frac1{\omega_d}\int_{\R^d}\G(\xi)\cdot\G(\xi-se)\dd\xi,
+ \qquad D(s)=\frac{C_{\G}(s)}{2A^2}+\frac{2\varepsilon}{A}.
+\]
+Rotational covariance makes this independent of $e$. We shall use
+\begin{equation}\label{eq:dir}
+ \frac mM\le\avg{D}.
+\end{equation}
+To prove it, pair the derivative in~\eqref{eq:derivative} on $\Omega^2$
+with
+\[
+ \mathcal G(x,y)=(2\pi)^{-d}\int_{\R^d}i\G(\xi)e^{i(x-y)\cdot\xi}\dd\xi .
+\]
+The weak derivatives of the zero extensions have no boundary term.
+The two derivatives contribute equally, giving the pairing
+\[
+ \sum_{i\le m}\int_{\R^d}\xi\cdot\G(\xi)|\widehat u_i(\xi)|^2\dd\xi
+ \ \ge\ m(A+\delta)-M\varepsilon ,
+\]
+by Bessel's inequality $\sum_{i\le m}|\widehat u_i(\xi)|^2\le V/(2\pi)^d$.
+Expanding the squared norm gives
+\[
+ \|\mathcal G\|_{L^2(\Omega^2)}^2
+ =\frac{V^2}{(2\pi)^{2d}}\iint
+ \G(\xi)\cdot\G(\eta)|F(\xi-\eta)|^2\dd\xi\dd\eta
+ =M\avg{C_{\G}}.
+\]
+In particular $C=\avg{C_{\G}}\ge0$. Writing $x=m/M$, Cauchy--Schwarz
+and Young's inequality yield
+\[
+ x(A+\delta)\le\varepsilon+\sqrt{xbC}
+ \le\varepsilon+Axb+\frac C{4A}.
+\]
+Since $A+\delta-Ab=A/2+\delta(1-A(d-2)/4)\ge A/2$, this proves
+\eqref{eq:dir} while retaining the signed correlation.
+
+\section{The Neumann count by transverse slicing}\label{sec:transverse}
+
+A constant lower bound for $n/M$ will suffice in most dimensions.
+For $d=6$ we keep the second moment of a family of trial functions
+as a linear functional of $\nu$. We use the transverse slicing and
+quadratic phase of Tanaka~\cite[Theorem~1.5 and \S\S2--5]{Ta}.
+We give a continuous matrix argument to obtain the precise functional
+needed here. Related transverse multipliers for the Dirichlet problem
+appear in~\cite{Bl}.
+
+Put $\ell=d-1$ and for a unit vector $e\in\R^\ell$ define
+\[
+ \begin{aligned}
+ H_\ell(s)&=\int_{\{\xi\in\R^\ell:\ |\xi|\le1,\ |\xi-se|\le1\}}
+                (1-\xi\cdot(\xi-se))^2\dd\xi,\\
+ S_d(s)&=\int_{-1}^1 c_d(1-v^2)^\alpha
+         \frac{H_\ell(s\sqrt{1-v^2})}{H_\ell(0)}\dd v,\qquad
+ Z_d=\frac{2\pi R_d\sqrt{d+3}}{(d+1)\sqrt{12}} .
+ \end{aligned}
+\]
+Our two lower bounds are
+\begin{equation}\label{eq:neu}
+ \frac nM\ge\frac{Z_d}{\sqrt{\avg{S_d}}}
+          \ge\frac{Z_d}{\sqrt{1.293}} .
+\end{equation}
+
+\subsection{An index estimate on an interval}
+
+\begin{lemma}\label{lem:phase}
+Let $Q$ be a bounded measurable Hermitian matrix function of fixed
+size on a finite interval. Write $i_f$ for the maximal dimension
+of a subspace of vector-valued $H^1$ on which
+$\int(|a'|^2-a^*Qa)$ is strictly negative on nonzero vectors.
+For every $w>0$,
+\begin{equation}\label{eq:index}
+ i_f\ge\frac{3}{4w}\int\big(\tr Q-w^{-2}\tr Q^2\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First let $Q$ be continuous up to finitely many jumps. Concatenate
+$J$ copies of the interval and potential, starting at zero, and impose
+Dirichlet conditions at the outer ends. The resulting strict negative
+index $i_J$ satisfies $i_J\le J i_f$, since allowing free cuts and
+free endpoints enlarges the form domain.
+
+Solve $Y''=-QY$ with $Y(0)=0$, $Y'(0)=I$ on the repeated interval.
+We explain why $i_J$ counts the interior singularities of $Y$ with
+their nullities. As the right endpoint increases, each ordered
+Dirichlet eigenvalue starts positive by Poincar\'e's inequality and
+is continuous. Indeed, scaling to the unit interval gives continuous
+kinetic coefficients and $L^1$-continuous potentials, which suffice
+by the one-dimensional Sobolev bound. Zero extension gives
+monotonicity. If the $i$th eigenvalues on two nested intervals were
+equal, a nonzero vector in the first $i$ modes on the smaller interval,
+extended by zero, could be chosen orthogonal to all modes of strictly
+lower energy on the larger one. Equality of the quotients would force
+a larger-interval eigenfunction vanishing on an interval, contrary
+to uniqueness for the differential equation. Thus each eigenvalue
+decreases strictly. The zero crossings have multiplicity
+$\dim\ker Y$ at the moving endpoint, and there are only finitely many
+by the discrete spectrum on the full interval. A zero at the final
+endpoint does not enter $i_J$.
+
+Between singularities let $D_0=Y'Y^{-1}/w$. The Wronskian
+$Y^*Y'-(Y')^*Y=0$ makes $D_0$ Hermitian, and
+\[
+ D_0'=-wD_0^2-Q/w .
+\]
+At a singularity $x_0$, $Y'(x_0)$ maps $\ker Y(x_0)$ bijectively to
+$(\ran Y(x_0))^\perp$ by the Wronskian and uniqueness. Choose a
+column basis adapted to the kernel and divide the vanishing columns
+by $\Delta=x-x_0$. The resulting matrix $\widetilde Y$ is invertible
+near $x_0$. The divided columns have derivative tending to zero,
+since $Y''=-QY$ is $O(|\Delta|)$ on those columns. Writing
+$Y=\widetilde Y\,\operatorname{diag}(\Delta I,I)$ shows that
+\[
+ D_0=\frac{\mathcal P}{w\Delta}+O(1)
+\]
+for the orthogonal projection $\mathcal P$ onto $(\ran Y(x_0))^\perp$.
+Indeed the singular term before taking its leading coefficient is
+$\widetilde Y\operatorname{diag}(I,0)\widetilde Y^{-1}/(w\Delta)$.
+Its numerator is differentiable through $x_0$ and equals $\mathcal P$
+there. The bounded remainder therefore has the same limit from both
+sides. In the splitting by $\mathcal P$, the diverging block separates
+from the finite block, so the bounded eigenvalues have common two-sided
+limits, for instance by taking the Schur complement of the diverging
+block.
+
+Let $\varphi(0)=0$ and $\varphi'(t)=f(t)=(\sqrt{1+t^2}-|t|)^2$.
+The substitution $t=\sinh v$ gives limits $\varphi(\pm\infty)=\pm2/3$.
+The choice of $f$ turns a quadratic lower bound into a square. Since
+$(1-f(t))^2=4t^2f(t)$, for real $q$ one has
+\[
+ (t^2+q)f(t)-(q-q^2)=\left(q-\frac{1-f(t)}2\right)^2 .
+\]
+In an orthonormal eigenbasis of $D_0$ apply this with $q$ the
+corresponding diagonal entry of $Q/w^2$. The trace chain rule for
+$C^1$ functions and the bound on the sum of squared diagonal entries
+by the trace of the square give
+\[
+ \frac{\mathrm d}{\mathrm dx}\tr\varphi(D_0)
+ =\tr(f(D_0)D_0')\le
+ -\frac1w\big(\tr Q-w^{-2}\tr Q^2\big)
+\]
+almost everywhere between poles. Each pole gives an upward jump
+of $4/3$ times its nullity. The endpoint traces are bounded by
+$2/3$ times the matrix size, independently of $J$. Integrating and
+using $i_J\le J i_f$, then dividing by $J$ and letting $J\to\infty$,
+proves~\eqref{eq:index}.
+
+For measurable $Q$ first shift to $Q-\epsilon I$, choosing
+$\epsilon>0$ so that zero is outside the free spectrum of the shifted
+problem. Approximate this potential in $L^2$ by uniformly bounded
+smooth Hermitian potentials. The one-dimensional Sobolev bound gives
+form convergence, hence convergence of each ordered eigenvalue.
+The uniform potential bound controls the high eigenvalues, so the
+negative counts eventually agree. The shifted count is at most
+$i_f$. Passing to the limit and then letting $\epsilon\downarrow0$
+proves the assertion for the strict index.
+\end{proof}
+
+\subsection{Two traces of the slice matrices}
+
+Choose an axis and coordinates $(x_0,x')\in\R\times\R^\ell$. Enclose
+$\Omega$ in the product of an interval and a cube of side $2\pi N_0$.
+For large integers $N_0$ use
+\[
+ u(x_0,x')=(2\pi N_0)^{-\ell/2}
+ \sum_{\substack{q\in N_0^{-1}\mathbb Z^\ell\\|q|\le1}}
+ a_q(x_0)e^{iq\cdot x'} .
+\]
+Bound the integral of $|\partial_{x_0}u|^2$ by its integral on the
+box, which is $\int|a'|^2$ by orthogonality. Retain the other terms
+on the actual slices $\Omega_{x_0}$. This gives
+\[
+ \begin{aligned}
+ \int_\Omega(|\nabla u|^2-|u|^2)\dd x
+ &\le \int\big(|a'|^2-a^*Qa\big)\dd x_0,\\
+ Q_{pq}(x_0)&=(2\pi N_0)^{-\ell}(1-p\cdot q)
+        \int_{\Omega_{x_0}}e^{i(q-p)\cdot x'}\dd x' .
+ \end{aligned}
+\]
+Restriction to $\Omega$ is injective on any strictly negative trial
+space for the right-hand side. Hence $n\ge i_f$.
+
+As $N_0\to\infty$ the first trace is a Riemann sum over the unit
+ball, where the mean of $1-|q|^2$ is $2/(d+1)$. For the second
+trace sum $|Q_{pq}|^2$ and take the difference $z'=q-p$. We obtain
+\[
+ \begin{aligned}
+ \lim\frac1M\int\tr Q\dd x_0
+ &= A_0=2\pi R_d\,\frac2{d+1},\\
+ \lim\frac1M\int\tr Q^2\dd x_0
+ &=\frac{1}{M(2\pi)^{2\ell}}\int_{\R^\ell}H_\ell(|z'|)
+  \int_{\R}\left|\int_{\Omega_{x_0}}e^{iz'\cdot x'}\dd x'\right|^2
+  \dd x_0\dd z' .
+ \end{aligned}
+\]
+The slice integrals are continuous in frequency and bounded by the
+volume of a fixed transverse box. This justifies passage to the limit
+by dominated convergence. Longitudinal Plancherel changes the integral
+in $x_0$ into $V^2\int|F(z_0,z')|^2\dd z_0/(2\pi)$. Thus the second
+limit is $2\pi/\omega_d$ times the mean of $H_\ell(|z'|)$ for the
+displacement probability of Section~\ref{sec:chords}.
+
+Average~\eqref{eq:index} over the axis with $w$ still fixed. Since
+$H_\ell(0)=8\omega_\ell/[(d+1)(d+3)]$, the averaged second limit is
+\[
+ A_1=\frac{16\pi R_d}{(d+1)(d+3)}\avg{S_d}>0
+\]
+by continuity at zero and $F(0)=1$. Taking $w^2=3A_1/A_0$ now gives
+\[
+ \frac nM\ge\frac{3}{4w}(A_0-A_1/w^2)
+ =\frac{A_0^{3/2}}{2\sqrt{3A_1}}
+ =\frac{Z_d}{\sqrt{\avg{S_d}}}.
+\]
+
+\subsection{A uniform bound on the overlap}\label{sec:quartic}
+
+Slice the intersecting balls parallel to their displacement. For
+half-length $b$ of a chord of one ball and half-displacement $c\le b$,
+the integral along the intersection is
+$\int_{-b+c}^{b-c}(b^2+c^2-x^2)^2\dd x$. Dividing by $16b^5/15$,
+its value at zero displacement, gives
+\begin{equation}\label{eq:polyslice}
+ P_{\rm sl}(u)=1+\tfrac52u^2(1-u)-u^5\le1.293,\qquad u=c/b\in[0,1].
+\end{equation}
+This is the overlap estimate of Tanaka~\cite[Proposition~5.2]{Ta}.
+The polynomial bound is also checked by Bernstein coefficients in
+Appendix~\ref{app:checks}. Empty intersections contribute zero.
+Integration over all slices proves the second inequality in~\eqref{eq:neu}.
+
+\section{Translations, rearrangement and the volume cutoff}\label{sec:volume}
+
+The bounds~\eqref{eq:dir} and~\eqref{eq:neu} compare the counts after
+division by $M$. To recover the additive difference $d-1$ we need a
+lower bound on $M$. We also use two consequences of the fact that the
+Fourier measure comes from the indicator of a set.
+
+\subsection{Translations and Gaussian means}
+
+Write $\J_d(x)=\int_{S^{d-1}}\cos(xe_1)\dd\sigma(e)
+={}_0F_1(d/2;-x^2/4)$, where $e_1$ here denotes the first component
+of $e$. By Plancherel the rotational average of
+$|\Omega\cap(\Omega+te)|/V$ is $\avg{\J_d(ts)}$. Twice the volume lost
+in this overlap is the measure of the symmetric difference. Its
+triangle inequality for two equal translations gives
+\begin{equation}\label{eq:translation}
+ \avg{T_t}\le0,\qquad T_t(s)=2\J_d(ts)-\J_d(2ts)-1 .
+\end{equation}
+In particular, the scalar estimate
+\begin{equation}\label{eq:six}
+ S_6(s)-\tfrac9{10}T_2(s)<1.07\qquad(s\ge0)
+\end{equation}
+proved in Appendix~\ref{app:checks} implies $\avg{S_6}<1.07$.
+This sharper bound will handle $m=1$ in dimension six.
+
+For $b>0$, $\avg{e^{-bs^2}}$ is the normalized overlap integrated
+against the free heat kernel at time $b$. Riesz rearrangement
+\cite{BLL} bounds it above by the value for the equimeasurable ball
+$B_\rho$. The volume parameter and the radius satisfy
+\[
+ M=\frac{(\rho/2)^d}{\Gamma(1+d/2)^2}.
+\]
+At displacement $t\le2\rho$ the normalized ball overlap is
+$2R_d\int_{t/(2\rho)}^1(1-y^2)^{(d-1)/2}\dd y$, and it is zero
+beyond $2\rho$. It increases with $\rho$ at fixed displacement.
+Thus in dimension six, for $M\le M_+$, we obtain
+\begin{equation}\label{eq:gauss}
+ \begin{aligned}
+ \avg{e^{-bs^2}}&\le G_b(M_+),\qquad x=\frac{4(36M_+)^{1/3}}b,\\
+ G_b(M_+)&=2R_6\int_0^1(1-y^2)^{5/2}
+ \left[1-e^{-xy^2}\left(1+xy^2+\frac{x^2y^4}{2}\right)\right]\dd y .
+ \end{aligned}
+\end{equation}
+Indeed the bracket is the Gaussian mass up to radius $2\rho y$ for
+the ball with parameter $M_+$.
+
+\subsection{One or two Dirichlet modes}
+
+Let $j_{\eta,i}$ denote the $i$th positive zero of the ordinary
+Bessel function of the first kind of order $\eta$, and put
+\[
+ F_d=\frac{(j_{d/2-1,1}/2)^d}{\Gamma(1+d/2)^2}.
+\]
+The rearrangement at the start of the proof of Lemma~\ref{lem:volume}
+applies in every dimension. As $\lambda_1(B_\rho)=j_{d/2-1,1}^2/\rho^2
+\le\lambda_1<1$, it gives $M>F_d$. If $m=1$, then $k=1$ and $n\le d$. On the other
+hand the inequalities verified in Appendix~\ref{app:checks} are
+\[
+ \frac{Z_6F_6}{\sqrt{1.07}}>6,\qquad
+ \frac{Z_d F_d}{\sqrt{1.293}}>d\quad(7\le d\le29).
+\]
+Thus~\eqref{eq:neu} and~\eqref{eq:six} give $n>d$, a contradiction.
+
+If $m\ge2$, there are two functions in $H^1_0(\Omega)$ with quotient
+below one and disjoint nonzero sets up to null sets. Indeed, if a real
+eigenfunction below the cutoff changes sign, take its positive and
+negative parts and test its equation with each part. Otherwise take
+two orthogonal eigenfunctions and choose their signs so that both
+are nonnegative. Rearranging the two zero extensions separately
+shows that each nonzero set needs volume parameter at least $F_d$.
+Here the rearranged function belongs to the zero-boundary Sobolev
+space of the ball of that volume, since its $H^1$ extension vanishes
+almost everywhere outside the ball. Hence $M\ge2F_d$. This argument
+uses no regularity of the nodal sets.
+
+\subsection{The Dirichlet heat trace}
+
+For $d=6,7,8$ we further bound $m$ using the spectrum of $B_\rho$.
+The Dirichlet heat trace rearrangement and separation of variables
+give, for $t>0$,
+\begin{equation}\label{eq:heat}
+ \begin{aligned}
+ m&\le e^t\tr e^{t\Delta_{D,\Omega}}\le \mathcal H_d(t,M),\\
+ \mathcal H_d(t,M)
+ &=\sum_{\ell\ge0} h_{\ell,d}\sum_{i\ge1}
+ \exp\left[t\left(1-\frac{j_{\ell+d/2-1,i}^2}{\rho^2}\right)\right],
+ \qquad h_{\ell,d}=\binom{\ell+d-1}{d-1}-\binom{\ell+d-3}{d-1}.
+ \end{aligned}
+\end{equation}
+
+For completeness, on a smooth inner domain $U$ integrate the cyclic
+product of $2^a$ free heat kernels of time $t/2^a$ over $U^{2^a}$.
+The multiple-integral rearrangement of Brascamp, Lieb and
+Luttinger~\cite{BLL} increases the integral on replacing $U$ by a
+ball of equal measure. As $a\to\infty$ the integral tends to the killed
+heat trace. Indeed, conditional on the starting and ending point, the
+dyadic constraints require a Brownian bridge to stay in the closure in
+the limit. At a smooth boundary point a path hitting the boundary
+leaves the closure immediately almost surely, and the free diagonal
+bounds the integrand. This proves the comparison for smooth domains.
+For a general open set take a nested smooth exhaustion from within.
+The Dirichlet eigenvalues decrease to the true values by approximation
+with compactly supported tests in min--max. Enlarge each comparison
+ball to $B_\rho$ and apply monotone convergence on the Dirichlet side.
+The Neumann form throughout is the one on $\Omega$ itself.
+
+The resulting lower endpoints $M_0(d)$ are given below. In the first
+three rows use $t=d-1$ and divide the indicated range into intervals
+$[a,b]$ of length $1/10$. For every such interval the finite checks give
+\begin{equation}\label{eq:heatgap}
+ aZ_d/\sqrt{1.293}-\mathcal H_d(d-1,b)>d-1 .
+\end{equation}
+The heat sum increases with $M$, so~\eqref{eq:heatgap} contradicts
+\eqref{eq:count} throughout the interval. Each leftmost endpoint is
+below $2F_d$. In the last two rows $2F_d>M_0(d)$ directly.
+\begin{center}
+\begin{tabular}{@{}rcrr@{}}
+\toprule
+Dimension & Heat comparison range & Intervals & $M_0(d)$\\
+\midrule
+$6$ & $[15.8,26]$ & 102 & 26\\
+$7$ & $[24,45]$ & 210 & 45\\
+$8$ & $[37,55]$ & 180 & 55\\
+$9$ & --- & 0 & 54\\
+$10$--$29$ & --- & 0 & 80\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus a failure of Theorem~\ref{thm:finite} requires $M\ge M_0(d)$.
+
+\section{Comparison on each volume interval}\label{sec:dual}
+
+We explain how the scalar inequalities exclude every remaining
+volume. For each dimension set
+\[
+ (N_0,E)=
+ \begin{cases}
+ (3Z_6/2,\ Z_6S_6/2),&d=6,\\
+ (Z_d/\sqrt{1.293},\ 0),&7\le d\le29 .
+ \end{cases}
+\]
+The tangent inequality $x^{-1/2}\ge(3-x)/2$ at $x=1$ and
+\eqref{eq:neu} give $n/M\ge N_0-\avg{E}$. By~\eqref{eq:dir} it remains
+to bound $\avg{D+E}$ from above.
+
+Consider a volume interval $[M_-,M_+]$, allowing $M_+=\infty$.
+Choose $L,U,N$ as in Section~\ref{sec:vector}, a number $u\ge0$,
+and finite lists of nonnegative weights $a_j,b_t,g_b$ for the angular,
+translation and Gaussian inequalities, respectively. Angular weights
+occur only in dimensions six and seven. Gaussian weights occur only
+in dimension six with $M_+<\infty$. Put
+\begin{equation}\label{eq:dualdef}
+ \begin{aligned}
+ z&=N_0-\frac{d-1}{M_-}-\frac1{1000},
+ &q&=u+2(d-1)\sum_j a_j,\\
+ Y(s)&=D(s)+E(s)+qW(s)-\sum_j a_j\Lambda_j(s)\\
+ &\quad-\sum_t b_tT_t(s)-\sum_b g_b(e^{-bs^2}-G_b(M_+)).
+ \end{aligned}
+\end{equation}
+The purpose of the term $qW$ is to pay for the angular inequalities
+and the excess on short chords with the same average $\beta$.
+
+\begin{lemma}\label{lem:dual}
+The data in \texttt{certificates.json} cover $[M_0(d),\infty)$ for
+every $6\le d\le29$. On each of these $37$ intervals they satisfy
+\begin{equation}\label{eq:dual}
+ Y(s)\le z\quad(s\ge\sqrt2),\qquad
+ 4(d-1)c_d\int_0^{\sqrt2}(Y(s)-z)_+s^{d-5}\dd s\le u .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In dimension six the successive endpoints are
+\[
+ 26,\ 27,\ 28.5,\ 30,\ 32.5,\ 36,\ 40,\ 46,\ 58,\ 80,\ 120,\
+ 170,\ 260,\ 420,\ \infty .
+\]
+Each of the other dimensions has one interval. The verification of
+the two inequalities, including the unbounded range of lengths,
+is given in Appendix~\ref{app:checks}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:finite}]
+By Section~\ref{sec:volume} a counterexample belongs to one of these
+intervals. The translation and Gaussian terms in $Y$ have nonnegative
+average by~\eqref{eq:translation} and~\eqref{eq:gauss}. The angular
+terms cost at most $2(d-1)\beta\sum_j a_j$ by~\eqref{eq:angle}. Hence
+\[
+ \avg{D+E}+u\beta\le\avg{Y}
+ \le z+4(d-1)c_d\beta\int_0^{\sqrt2}(Y-z)_+s^{d-5}\dd s
+ \le z+u\beta .
+\]
+The middle inequality uses~\eqref{eq:density} only on the positive
+excess. Cancelling $u\beta$ gives
+\[
+ \frac{n-m}{M}\ge N_0-\avg{D+E}
+ \ge\frac{d-1}{M_-}+\frac1{1000}>\frac{d-1}{M},
+\]
+contrary to~\eqref{eq:count}.
+\end{proof}
+
+\section{Further comparisons in dimensions four and five}\label{sec:low}
+
+The short-chord bound in~\eqref{eq:density} is constant in $s$
+when $d=5$ and is proportional to $1/s$ when $d=4$. At large
+volume we can improve its coefficient by bounding the operator
+norm of the plane-wave map.
+
+\begin{proposition}\label{prop:low}
+In dimension five one has
+\begin{equation}\label{eq:five}
+ \begin{aligned}
+ \mu_{k+2}&\le\lambda_k &&(k\ge1),\\
+ \mu_{k+j+1}&\le\lambda_k
+ &&\big(j\ge1,\quad k\ge3200(7/5)^{5/2}j^6\big)
+ \end{aligned}
+\end{equation}
+for integer indices. In particular, $\mu_{k+5}\le\lambda_k$ for
+$k\ge30\,396\,951$. The latter comparison also holds for $2\le k\le4$.
+In dimension four, $\mu_{k+4}\le\lambda_k$ for $k=2$ and for
+$k\ge(9/4)\cdot10^{24}$.
+\end{proposition}
+Le~\cite[Theorem~1.1]{Le} covers the shift by the dimension for $k=1$.
+The proof below is independent of that result. Appendix~\ref{app:checks}
+gives the finite scalar estimates.
+
+\subsection{A volume-dependent bound on the positive trace}
+
+Suppose the comparison fails for $G=j+1$. We have $n-m\le j$ and
+\begin{equation}\label{eq:sharp}
+ \BS=\frac{4d\,M}{c_d}\theta^2\le j\beta,\qquad
+ \nu'(s)\le4c_d\BS s^{d-5}\quad(0<s\le\sqrt2).
+\end{equation}
+We can also bound $\BS$ directly when $M$ is large. Let
+$\mathcal A=S^*S$ for the plane-wave map of Section~\ref{sec:chords}.
+Since $K\le\mathcal A$, summing over the $r\le j$ positive
+eigendirections gives $\theta\le j\|\mathcal A\|$. The operator
+$SS^*$ has the same norm, with kernel $\J_d(|x-y|)$ for the
+probability measure $\mathrm{d}x/V$ on $\Omega$.
+
+Multiply this kernel by $\exp(-|x-y|^2/L^2)$, where $L\ge70$ now
+denotes a length. Extending by zero, applying the full-space
+convolution and restricting back shows that the retained part has
+norm at most
+\[
+ \frac{\pi^{d/2}L^d}{V}\sup_{\xi\in\R^d}
+ \int_{S^{d-1}}\exp(-L^2|\xi-p|^2/4)\dd\sigma(p).
+\]
+To estimate the supremum, put $b=|\xi|$. For $b\ge1/2$ write
+$|\xi-p|^2=(b-1)^2+2b(1-u)$ with $u=p\cdot\xi/b$. Replace
+$(1-u^2)^\alpha$ by $(2(1-u))^\alpha$ and extend the integral in
+$1-u$ to infinity. The sphere integral is at most
+\[
+ b^{-(d-1)/2}\exp(-L^2(b-1)^2/4)
+ \begin{cases}
+  6L^{-4},&d=5,\\
+  2\sqrt\pi\,c_4 L^{-3},&d=4 .
+ \end{cases}
+\]
+For $1/2\le b\le1$ use $-\log b\le2(1-b)$ and complete the square
+to bound the factor before the cases by $e^{16/L^2}<1.01$. For
+$b\ge1$ it is at most one. For $b<1/2$ the integral is bounded by
+$e^{-L^2/16}<6L^{-4}$, smaller than both power bounds for $L\ge70$.
+The comparison at $70$ suffices since $L^4e^{-L^2/16}$ decreases thereafter.
+
+In dimension five, direct integration of the latitude density gives
+\[
+ \J_5(v)=3(\sin v/v-\cos v)/v^2,\qquad
+ |\J_5(v)|\le (18/5)v^{-2}\quad(v>0).
+\]
+Use $|\J_5|\le1$ up to $\sqrt{18/5}$ and Cauchy--Schwarz on sine and
+cosine thereafter. The omitted kernel is bounded by $18/(5L^2)$,
+using $1-e^{-v^2/L^2}\le v^2/L^2$. Schur's test for the probability
+measure bounds its norm by the same number. As
+$\pi^{d/2}/V=1/(2^d\Gamma(1+d/2)M)$, taking $L=5M^{1/3}$ for
+$M\ge3200j^6$ gives
+\begin{equation}\label{eq:extension}
+ \begin{aligned}
+ \|\mathcal A\|&\le C_5 M^{-2/3},\qquad
+ C_5=\frac{1.01}{2\sqrt\pi}+\frac{18}{125},\\
+ \BS&\le\frac{20C_5^2 j^2}{c_5 M^{1/3}}<0.34 .
+ \end{aligned}
+\end{equation}
+
+\subsection{The angular inequality in dimension five}
+
+In the construction of Section~\ref{sec:angular} take a three-dimensional subspace of
+$e^\perp$ and use $S^2$ in it. Use $i$ for the harmonic cutoff,
+independent of $j$. With $P_\ell$ now the Legendre polynomials, put
+$D_i(v)=\sum_{\ell=0}^i(2\ell+1)P_\ell(v)$. The conditional chord
+density is $s/(2R^2)$ on $(0,2R)$. In the rotation average the factor
+$(1-u^2)/(1+u)$ reduces to $1-u$, so~\eqref{eq:parallel} gives
+\begin{equation}\label{eq:fiveangle}
+ \Lambda_i(s)=2s\int_{\max(0,s^2/2-1)}^1
+ (1-u)D_i\!\left(1-\frac{s^2}{1+u}\right)\dd u,\qquad
+ \avg{\Lambda_i}\le2\BS .
+\end{equation}
+Here the formula is for $0<s<2$, with zero beyond. In particular
+the right-hand side can use either of the bounds on $\BS$ in
+\eqref{eq:sharp} and~\eqref{eq:extension}.
+
+\subsection{Five volume intervals}
+
+For $d=5$ take $N_0=3Z_5/2$, $E=Z_5S_5/2$. As in
+Section~\ref{sec:dual}, $n/M\ge N_0-\avg{E}$. For the nonnegative
+weights in a row of the certificate put
+\[
+ Y_0=D+E-\sum_t b_tT_t-\sum_i a_i\Lambda_i,\qquad
+ q=2\sum_i a_i .
+\]
+Thus $\avg{D+E}\le\avg{Y_0}+q\BS$ by~\eqref{eq:translation}
+and~\eqref{eq:fiveangle}.
+
+\paragraph{Bounded intervals.}
+First let $j=1$. If $m=1$, then $n\le2$, whereas
+$Z_5F_5/\sqrt{1.293}>2$. Otherwise $M\ge2F_5>10$.
+For $10\le M\le3200$ the four intervals have successive endpoints
+$10,21,80,400,3200$. Here $\BS\le\beta$. Set $Y=Y_0+qW$, so that
+$\avg{D+E}\le\avg{Y}$. For $z$ equal to the row's
+\texttt{capz} plus $1/100$, the checks give $Y\le z$ for $s\ge\sqrt2$
+and
+\begin{equation}\label{eq:fivecap}
+ 5M_+\int_0^{\sqrt2}(Y-z)_+s^4\dd s
+ < N_0-1/M_- -1/1000-z .
+\end{equation}
+The elementary cap $\Phi\le1$ implies $\nu'(s)\le5M_+s^4$.
+It follows that $(n-m)/M>1/M_-+1/1000$, a contradiction.
+
+\paragraph{The unbounded interval.}
+Now let $j\ge1$ and $M\ge3200j^6$. For the unbounded row put
+\[
+ Y=Y_0,\qquad z=N_0-1/3200-1/1000-0.34(q+u),
+\]
+where $u$ is the positive cost in the row. The checks give
+\begin{equation}\label{eq:fivetail}
+ Y\le z\quad(s\ge\sqrt2),\qquad
+ 4c_5\int_0^{\sqrt2}(Y-z)_+\dd s<u .
+\end{equation}
+By~\eqref{eq:sharp}, $\avg{D+E}\le z+(q+u)\BS$. The bound
+\eqref{eq:extension} therefore gives $(n-m)/M>1/3200\ge j/M$,
+again impossible. In particular this completes the all-index
+comparison when $j=1$.
+
+To pass from volumes to indices, observe that
+\begin{equation}\label{eq:filling}
+ \frac mM<(1+2/d)^{d/2}.
+\end{equation}
+Indeed $\sum_{i\le m}|\widehat u_i|^2$ has mass $m$ and density at
+most $V/(2\pi)^d$. Filling the centered ball of radius $(m/M)^{1/d}$
+to this cap minimizes the second moment, since moving any mass outside
+the ball increases that moment. Hence
+$m>\sum_{i\le m}\lambda_i\ge d\,m(m/M)^{2/d}/(d+2)$.
+Since $m\ge k$, the index bound in~\eqref{eq:five} implies the
+required volume bound. For $j=2,3,4$ sufficient integer thresholds
+are respectively $474\,953$, $5\,410\,005$ and $30\,396\,951$.
+
+\subsection{Low indices and the four-dimensional tail}
+
+The additional pointwise bounds from Appendix~\ref{app:checks} are
+\begin{equation}\label{eq:low}
+ S_4-\tfrac7{10}T_{8/5}<1.10,\qquad
+ S_5-\tfrac{84}{100}T_{9/5}<1.07 .
+\end{equation}
+Take $G=d$. For $k\ge2$ the two-function argument gives $M\ge2F_d$.
+By~\eqref{eq:neu} and~\eqref{eq:translation} we have
+\[
+ n\ge
+ \begin{cases}
+ 2F_4 Z_4/\sqrt{1.10}>5,&d=4,\\
+ 2F_5 Z_5/\sqrt{1.07}>8,&d=5 .
+ \end{cases}
+\]
+This contradicts $n\le k+d-1$ at $k=2$ in dimension four and at
+$2\le k\le4$ in dimension five.
+
+It remains to take $d=4$, $j=3$, $M\ge10^{24}$. In this dimension
+the short-chord estimate in~\eqref{eq:sharp} is proportional to $1/s$.
+We use the elementary density cap very close to zero and improve the
+coefficient of $1/s$ elsewhere.
+
+Put $y(v)=v^{3/2}\J_4(v)$. The Bessel equation gives
+$y''+p(v)y=0$ with $p(v)=1-3/(4v^2)$. For $v\ge2$,
+\[
+ \left(y^2+(y')^2/p\right)'=-p'(y')^2/p^2\le0 .
+\]
+The expression in parentheses at two is less than nine. Below two
+use $|\J_4|\le1$, giving $|\J_4(v)|\le3v^{-3/2}$ for all $v>0$.
+The preceding Gaussian decomposition with $L=5M^{2/5}$ and
+$1-e^{-v^2/L^2}\le(v/L)^{3/2}$ gives
+\[
+ \|\mathcal A\|\le C_4 M^{-3/5},\qquad
+ C_4=\frac{1.01\cdot5}{8\sqrt\pi}+\frac{3}{5\sqrt5}<0.63 .
+\]
+Up to $s_0=0.3M^{-1/4}$ use $\nu'\le4M s^3$. From $s_0$ to $\sqrt2$
+use~\eqref{eq:sharp} with $\theta\le3\|\mathcal A\|$. We obtain
+\begin{equation}\label{eq:log}
+ \nu([0,\sqrt2])\le
+ 0.3^4+64\cdot9C_4^2 M^{-1/5}\log(\sqrt2/s_0)=:B_4(M).
+\end{equation}
+The logarithm exceeds $5/4$ in this range, so $B_4$ decreases.
+
+Finally use~\eqref{eq:trace} with $f(\xi)=2(3/2-|\xi|^2)_+$. The
+trace estimate preceding the arithmetic-mean bound works for any
+cutoff radius greater than one with this normalization. The normalized
+correlation $C_f(s)$ in the brackets of~\eqref{eq:trace} is
+nonincreasing by layer cake and monotonicity of overlapping ball
+volumes. Radial integration gives $C_f(0)=27/8$, and the lens integral
+in Appendix~\ref{app:checks} gives $C_f(\sqrt2)<2/5$. Thus
+\[
+ \frac{m+3}M\le \frac25+\frac{27}8 B_4(M)+\frac3M
+ <\frac{Z_4}{\sqrt{1.293}}\le\frac nM ,
+\]
+where the strict comparison is checked at $10^{24}$ and persists by
+monotonicity. This contradicts $n-m\le3$. By~\eqref{eq:filling},
+$k\ge(9/4)\cdot10^{24}$ suffices, completing the proof of
+Proposition~\ref{prop:low}.
+
+\clearpage
+\appendix
+\section{Verification of the scalar inequalities}\label{app:checks}
+
+The proof of Theorem~\ref{thm:main} is analytic. The accompanying
+\texttt{verify\_d\_ge\_30.py} checks the rational comparisons at
+$d=30$, selected algebraic identities and finite examples in
+Sections~\ref{sec:chords}--\ref{sec:compare}. Theorem~\ref{thm:finite}
+and Proposition~\ref{prop:low} use finite inequalities verified by
+\texttt{verify\_d\_6\_to\_29.py} with \texttt{certificates.json}.
+We give the reductions to those checks and the bounds between nodes.
+The variational arguments and the deductions from the scalar
+inequalities are analytic.
+
+\subsection{Data and arithmetic}
+
+The coefficients were chosen using numerical quadrature and linear
+programming. Only the inequalities for the supplied coefficients
+enter the proof. A row gives the dimension, the interval
+$[\texttt{lo},\texttt{hi}]$ (with \texttt{null} for infinity),
+the two cutoffs $L,U$, the Jacobi degree \texttt{n}, and the cost $u$.
+The lists \texttt{angle}, \texttt{trans}, \texttt{gauss} consist of
+pairs $(j,a_j),(t,b_t),(b,g_b)$, respectively. The field \texttt{capz}
+is used only in the four bounded five-dimensional rows. As an example,
+the first six-dimensional row, $26\le M\le27$, has
+\[
+ \begin{gathered}
+ (L,U,N)=(1.64,2.17,10),\qquad u=0.0015168352,\\
+ (a_2,a_3,a_5,a_6)=(0.0111427,0.0201799,0.0031904,0.0003611),\\
+ (g_{0.359681},g_{7.270631})=(1.2488461,1.6744283).
+ \end{gathered}
+\]
+All other weights in this row vanish. Thus the two Gaussian
+comparisons use the ball at $M_+=27$, whereas the subtraction in
+$z$ uses $M_-=26$.
+
+The verifier reads decimal entries, including scientific notation, as
+exact rational numbers. It uses rational polynomial arithmetic and
+outward-rounded Arb balls through \texttt{python-flint}.
+The working precision is $560$ bits, with $225$ bits for the
+translation function. All signs and strict inequalities needed for
+acceptance must be decided by the enclosures. Binary floating-point
+conversions serve only to display diagnostics. The verifier also
+checks interval coverage, signs of the weights, the cutoff and slope
+conditions, and the Jacobi identities. No optimization is needed
+for verification.
+
+For a polynomial of degree at most $n$ on $[0,1]$ the largest
+absolute Bernstein coefficient bounds its modulus, since the basis
+functions are nonnegative and sum to one. For the monomial $x^j$ the Bernstein coefficient
+at position $i$ is $\binom ij/\binom nj$ for $i\ge j$ and zero
+otherwise. We apply this after affine subdivision, in particular
+on $32$ equal parts for~\eqref{eq:polyslice}.
+
+\subsection{Ball eigenvalues, heat and Gaussian averages}
+
+For $\eta=\ell+d/2-1$, the function
+$\,{}_0F_1(\eta+1;-x^2/4)$ has the same positive zeros as the ordinary
+Bessel function $J_\eta(x)$. Those zeros are simple. On each zero
+interval, including the first interval from zero,
+$\sqrt{x}J_\eta(x)$ has finite Dirichlet energy and solves the
+equation with coefficient $1-(\eta^2-1/4)/x^2\le1$. Integration
+against the solution and Poincar\'e's inequality give interval
+length at least $\pi$. Strict signs at spacing two therefore detect
+every zero through $26$. Sixteen bisections give rational lower
+endpoints for the zeros. These give the lower bounds on $F_d$ and
+upper bounds on the retained exponential terms in~\eqref{eq:heat}.
+
+For $\ell\ge26$, angular energy alone is at least $\ell(\ell+d-2)$
+on the unit ball. All omitted eigenvalues on $B_\rho$ are thus at
+least $26^2/\rho^2$. Extract $t-1$ heat units and use the free
+diagonal bound at time one for the remaining sum. The total omitted
+contribution to $\mathcal H_d(t,M)$ is at most
+\[
+ \exp\big(t-(t-1)26^2/\rho^2\big)\frac{V}{(4\pi)^{d/2}}
+ =\exp\big(t-(t-1)26^2/\rho^2\big)\,M\Gamma(1+d/2).
+\]
+The comparison~\eqref{eq:heatgap} uses this bound at each right
+endpoint, including the final endpoint in each dimension.
+
+In~\eqref{eq:gauss} put $v=y^2$. Integrating the exponential
+against the resulting beta law with parameters $1/2,7/2$ gives,
+with $(a)_i$ the rising factorial,
+\[
+ 1-G_b(M_+)=
+ \sum_{i=0}^2\frac{(1/2)_i x^i}{(4)_i\,i!}
+ \,{}_1F_1(1/2+i;4+i;-x).
+\]
+
+\subsection{Lens integrals and their curvature}\label{app:lens}
+
+For $C_{\G}$ scale the frequency radius to one and set
+$h=s/(2\sqrt U)$. When $h\ge1$ the correlation vanishes.
+In the half of the lens in which the first point has axial coordinate
+$y\in[h,1]$, the second has axial coordinate $y-2h$. The transverse
+coordinates range over the ball of radius $\sqrt{1-y^2}$. If $z'$ is
+the deficit of the first squared norm from one, then
+\[
+ \E[(z')^i\mid y]=(1-y^2)^i\frac{i!}{((d+1)/2)_i}.
+\]
+Indeed the squared transverse radius divided by $1-y^2$ has beta
+law $((d-1)/2,1)$. The scaled integrand is
+\[
+ (1-z'-2hy)\,p(1-z')p(1-z'-4h(y-h)).
+\]
+Multiply the conditional mean by $(1-y^2)^{(d-1)/2}$, integrate
+over $h\le y\le1$, and multiply by $2R_d U^{(d+2)/2}$. The factor
+two uses the reflected half of the lens. In odd dimension the
+integrations are polynomial. In even dimension extract the integer
+power $(1-y^2)^{d/2}$ and use
+\[
+ \begin{aligned}
+ I_i&=\int_h^1 y^i(1-y^2)^{-1/2}\dd y,\qquad
+ I_0=\arccos h,\quad I_1=\sqrt{1-h^2},\\
+ iI_i&=h^{i-1}\sqrt{1-h^2}+(i-1)I_{i-2}\qquad(i\ge2).
+ \end{aligned}
+\]
+
+For interpolation a uniform bound on the second derivative is
+preferable to differentiating a polynomial with large coefficients.
+Let $g(x)=x p(|x|^2)$ on the unit ball, zero outside. Its distributional
+derivative in direction $e$ consists of the interior derivative and
+surface measure of density $-x p(1)(x\cdot e)$. Differentiate the
+correlation once on each factor, up to an overall sign. We bound the
+three contributions after division by $\omega_d$.
+
+\begin{itemize}
+\item For the two interior factors Cauchy--Schwarz gives the mean
+squared directional derivative. This is the beta $(d/2,1)$ average of
+\[
+ p(t)^2+\frac4d\big(t p(t)p'(t)+t^2p'(t)^2\big).
+\]
+\item The two mixed terms cost at most
+$2d|p(1)|\max_{0\le t\le1}\max\{|p(t)|,|p(t)+2tp'(t)|\}$, since the
+two polynomial values are the tangential and radial eigenvalues of
+the interior Jacobian. We bound each on eight equal subintervals by
+Bernstein coefficients.
+\item For separation $v\in(0,2)$ the convolution of the two surface
+measures, divided by $\omega_d$, has density
+$d c_d(1-v^2/4)^\alpha/v$ by the chord law. The two normal factors
+supply $v^2/4$ in modulus. Thus $d c_d p(1)^2$ suffices.
+\end{itemize}
+
+These convolutions of derivative measures give the classical
+derivatives away from coincident and tangent spheres, where the
+intersection is transverse. The sum of the three bounds is multiplied
+by $U^{(d+2)/2}/(2A^2 U)$ for $D''$. The bounded curvature gives a
+right derivative at zero. At $2\sqrt U$ the lens volume vanishes to
+order $(1-h)^{(d+1)/2}$, so the first derivative glues to zero.
+The interpolation bound therefore holds even across that endpoint.
+
+For the four-dimensional scalar comparison after~\eqref{eq:log},
+use the same formula with integrand $z'(z'+4hy-4h^2)$, prefactor
+$2R_4(3/2)^4/(1/2)^2$ and $h=1/\sqrt3$ at $s=\sqrt2$.
+The two conditional moments are $2(1-y^2)/5$ and $8(1-y^2)^2/35$.
+The other special value used there is
+\[
+ y'(2)=\tfrac34 y(2)-\sqrt2\,{}_0F_1(3;-1),
+\]
+obtained by differentiating the series for $\J_4$.
+
+\subsection{Angular integrals}
+
+In dimensions six and seven write $p_*=\sum_j a_j p_j$. The angular
+sum $\sum_j a_j\Lambda_j$ is obtained by expanding $p_*$ and using
+\[
+ m_i(v)=\int_0^v t^\alpha(1+t)^{i-2\alpha}\dd t,\qquad
+ v=\min(1,4/s^2-1),\qquad 0<s<2 .
+\]
+Differentiating $v^{\alpha+1}(1+v)^{i-2\alpha}$ gives the recurrence
+\[
+ (i+1-\alpha)m_i(v)=v^{\alpha+1}(1+v)^{i-2\alpha}
+                         +(i-2\alpha)m_{i-1}(v).
+\]
+With $b=\sqrt v$ and $x=1+v$, the starting values are
+\[
+ \begin{array}{ll}
+ d=6:&m_0=\tfrac34\arctan b-5b/(4x)+b/(2x^2),\\[2pt]
+ d=7:&m_0=(v/x)^3/3,\qquad m_1=\log x+2/x-1/(2x^2)-3/2 .
+ \end{array}
+\]
+The second start at $d=7$ avoids division by zero. For $s\le\sqrt2$
+the endpoint $v=1$ is fixed and the sum is polynomial in $s$.
+In dimension five write $p_*(x)=\sum_i a_iD_i(1-2x)$ instead.
+On the same interval we expand~\eqref{eq:fiveangle} in powers of
+$1/(1+u)$, using the elementary integrals of powers over $[1,2]$.
+
+For the short interval write each polynomial in $y=s/\sqrt2$.
+For each coefficient $r_i$ we choose a rational $q_i$ on the grid
+$10^{-40}\mathbb Z$ and enclose $|r_i-q_i|$ separately. The second
+derivative in $s$ is bounded in modulus by
+\[
+ \frac12\left(\left\|\left(\sum_i q_i y^i\right)''\right\|_{\infty,[0,1]}
+                  +\sum_{i\ge2}i(i-1)|r_i-q_i|\right).
+\]
+For the first term we use Bernstein coefficients on $32$ equal pieces
+in dimensions six and seven, and $16$ in dimension five.
+
+For $\sqrt2\le s\le2$ put $z'=s^2/4$. In dimensions six and seven,
+$x=z'(1+v)$ in the angular integral gives
+\[
+ \sum_j a_j\Lambda_j(s)=12s^3 I(z'),\qquad
+ I(z')=\int_{z'}^1(x-z')^\alpha x^{-2\alpha}p_*(x)\dd x .
+\]
+Put $F_*=\|p_*\|_{\infty,[1/2,1]}$. For $i=0,1,2$ we have
+\[
+ |I^{(i)}(z')|\le
+ F_*\,2^{2\alpha}\frac{(1/2)^{\alpha+1-i}}{\alpha+1-i}
+ \prod_{j=0}^{i-1}(\alpha-j).
+\]
+Indeed the two differentiations leave an integrable power even at
+$\alpha=3/2$. In dimension five use $x=s^2/(2(1+u))$ instead.
+The sum becomes $2s^3 I(z')$ with
+\[
+ I(z')=\int_{z'}^1 (x-z')x^{-3}p_*(x)\dd x .
+\]
+Here $I''(z')=p_*(z')/(z')^3$, and $|I|,|I'|,|I''|$ are bounded by
+$F_*,4F_*,8F_*$, respectively. For $F_*$ the Bernstein subdivisions
+number four in dimensions six and seven and eight in dimension five.
+In each case use
+\[
+ \frac{\mathrm d^2}{\mathrm ds^2}\big[s^3 I(s^2/4)\big]
+ =6sI(z')+\tfrac72s^3I'(z')+\tfrac14s^5I''(z').
+\]
+The three coefficients are bounded by $12,28,8$. Both integral
+expressions agree with the short-interval polynomial at $\sqrt2$,
+and all the angular terms vanish from $2$ onwards.
+
+\subsection{The transverse overlaps}
+
+For $d=4,5,6$ we construct a polynomial $\overline S_d(s)$ on $[0,2]$
+majorizing $S_d(s)$, with equality for $d=4,6$. First consider
+$H_{d-1}(2h)/H_{d-1}(0)$ for $0\le h\le1$. When $d=6$ use the
+half-lens integral of Appendix~\ref{app:lens} in five variables.
+The integrand is $(z'+2hy)^2$, since $1-\xi\cdot(\xi-2he)=z'+2hy$.
+Divide by the value at zero.
+
+For $d=4,5$ slice as in Section~\ref{sec:quartic}. The transverse
+radius is $\sqrt{1-b^2}$. Its radial volume element, multiplied by
+the zero-displacement integral along the chord, gives the weight
+$b^6(1-b^2)^{(d-4)/2}$ up to a constant. The ratio is therefore
+\[
+ \frac{\displaystyle\int_h^1 b^6(1-b^2)^{(d-4)/2}
+                 P_{\rm sl}(h/b)\dd b}
+      {\displaystyle\int_0^1 b^6(1-b^2)^{(d-4)/2}\dd b}.
+\]
+For $d=4$ integrate the powers directly. For $d=5$ extend the
+numerator to $[0,1]$ and use beta integrals. The correction on
+$[0,h]$ has integrand $-b^6\sqrt{1-b^2}P_{\rm sl}(h/b)\ge0$,
+since $P_{\rm sl}(u)\le0$ for $u\ge1$. Thus in the correction
+we may replace the square root by its upper bound
+$\sum_{i=0}^4(-1)^i\binom{1/2}{i} b^{2i}$. All subsequent terms
+of the binomial series are negative. Writing $P_{\rm sl}(u)=\sum_k p_k u^k$,
+the contribution of $b^{2i}$ before its coefficient and normalization is
+\[
+ h^{7+2i}\sum_k\frac{-p_k}{7+2i-k}.
+\]
+
+To obtain $\overline S_d(s)$ average each power of $h=s\sin\vartheta/2$
+over the polar angle $\vartheta$ on $S^{d-1}$. The multiplier of
+$s^i$ for a term $h^i$ is
+\[
+ 2^{-i}\E(\sin^i\vartheta)=
+ 2^{-i}c_d\sqrt\pi\,
+ \frac{\Gamma((d-1+i)/2)}{\Gamma((d+i)/2)} .
+\]
+For $d=6$ the sine moments start at $1,128/(45\pi)$ and obey
+$m_i=(i+3)m_{i-2}/(i+4)$. On $[0,2]$ we bound $|\overline S_d''|$ by
+summing the absolute monomial bounds at $2$.
+
+For $s\ge2$ the substitution $y=s\sin\vartheta$ expresses $S_d$
+as the integral of $H_{d-1}(y)/H_{d-1}(0)$ over $[0,2]$ against
+\[
+ 2c_d s^{1-d} y^{d-2}(1-y^2/s^2)^{-1/2}\dd y .
+\]
+The last factor involving $y/s$ decreases as $s$ increases.
+Nonnegativity of the integrand therefore gives
+\[
+ S_d(s)\le \overline S_d(2)(2/s)^{d-1}.
+\]
+This upper bound has second derivative at most $30\overline S_d(2)/4$.
+The meshes split at $2$.
+
+\subsection{Interpolation on bounded intervals}
+
+Suppose $f$ has second derivative bounded in modulus by $B$ in a
+cell of length $h$. The error of linear interpolation is at most
+$Bh^2/8$, by comparison with quadratics vanishing at the endpoints.
+Thus the larger endpoint value plus $Bh^2/8$ bounds $f$ throughout.
+For a weighted sum we add the absolute curvature bounds with the
+corresponding absolute weights. The cosine integral and
+$\int e_1^2\dd\sigma(e)=1/d$ give $|T_t''|\le6t^2/d$.
+For the Gaussian, $|(e^{-bs^2})''|\le2b$ follows from
+$|1-2v|e^{-v}\le1$ for $v\ge0$. The function called
+\texttt{trans} in the verifier evaluates $-T_t$.
+
+With $T=1-s^2/4$ and $0<s<2$,
+\[
+ W''(s)=6sT^\alpha-\tfrac72\alpha s^3T^{\alpha-1}
+              +\tfrac14\alpha(\alpha-1)s^5T^{\alpha-2}.
+\]
+On $[0,\sqrt2]$ we use the bound
+$12+28\alpha+16\alpha(\alpha-1)$, since $T\ge1/2$.
+In dimension five the last term vanishes and this bound holds up
+to $2$. For $d\ge6$ the maximum of $W$ occurs at $\sqrt{12/d}$,
+so on $[\sqrt2,2]$ we take its value at the left endpoint of each
+cell as an upper bound and interpolate the other terms.
+
+In each row the three intervals $[0,\sqrt2]$, $[\sqrt2,2]$, $[2,4]$
+are divided into $J,J/2,J$ equal cells respectively, where
+\[
+ J=\begin{cases}
+ 3500,&d=5,\\
+ 2600,&d=6,\\
+ 1050,&7\le d\le29 .
+ \end{cases}
+\]
+Their step lengths are $\sqrt2/J$, $2(2-\sqrt2)/J$ and $2/J$.
+In particular the last squared step is the exact rational $4/J^2$.
+We use the upper estimates just proved for $S_d$ wherever it enters
+$Y$ with positive coefficient. On the last two intervals we check
+that each cell bound for $Y-z$ is negative.
+
+On the first interval denote the positive part of the cell bound for
+$Y-z$ on $[a,b]$ by $U_{a,b}$. In~\eqref{eq:dual} the contribution is at
+most
+\[
+ U_{a,b}\,\frac{4(d-1)c_d}{d-4}(b^{d-4}-a^{d-4}).
+\]
+In~\eqref{eq:fivecap} and~\eqref{eq:fivetail} the corresponding
+factors multiplying $U_{a,b}$ are $M_+(b^5-a^5)$ and
+$4c_5(b-a)$, respectively. Summing these bounds and comparing with
+the right sides verifies the integral inequalities.
+
+\subsection{Tail estimates}
+
+For $d\ge5$ extend the latitude density
+$\rho(v)=c_d(1-v^2)^\alpha$ by zero outside $[-1,1]$.
+The total variation of $\rho'$ is bounded by
+\[
+ V_d=\frac{8\alpha c_d}{\sqrt{2\alpha-1}} .
+\]
+Indeed it is four times the maximum modulus of the interior derivative,
+attained in the limit or at $|v|=1/\sqrt{2\alpha-1}$. For $d=5$
+this includes the two endpoint jumps. Two integrations by parts give
+$|\J_d(x)|\le V_d/x^2$ for $x>0$. Consequently
+\[
+ -T_t(s)\le1+\frac{9V_d}{4(ts)^2}.
+\]
+
+For $s\ge4$ the vector correlation vanishes since $2\sqrt U<4$.
+The angular and $W$ terms vanish as well. Drop the negative
+Gaussian terms but retain the constant offsets. Let $\overline E(s)$
+be $Z_d\overline S_d(2)(2/s)^{d-1}/2$ for $d=5,6$ and zero otherwise.
+Then $Y(s)-z$ is bounded above by the nonincreasing function
+\[
+ \frac{2\varepsilon}{A}+\sum_b g_bG_b(M_+)-z+\overline E(s)
+       +\sum_t b_t\left(1+\frac{9V_d}{4(ts)^2}\right).
+\]
+An empty Gaussian sum is zero. Starting at $4$ we double the cutoff
+until this bound is negative. The largest cutoff needed is $32$.
+Between $4$ and the chosen cutoff we use the same constant terms,
+bound $\overline E$ at each left endpoint and interpolate the actual
+translation sum with step $1/16$. This proves the exterior comparisons
+throughout the ray.
+
+For~\eqref{eq:six} we use step $1/128$ up to $16$, then the same
+decay bound with $V_6$ replaced by $12c_6$. For~\eqref{eq:low} we
+use step $1/160$ up to $32$. A single integration by parts gives
+$|\J_d(x)|\le2c_d/x$, hence $-T_t(s)\le1+5c_d/(ts)$ for the
+remaining ray. These checks use the same overlap polynomials and
+their decreasing upper bounds beyond $2$.
+
+\subsection{Margins in the comparison}
+
+For each volume interval the integral margin is the right side of
+\eqref{eq:dual}, \eqref{eq:fivecap} or~\eqref{eq:fivetail} minus the
+upper sum for the integral on the left. Write $s_*$ for the cutoff
+at which the decreasing tail bound takes over. The exterior margin
+is the least of the lower bounds for $z-Y$ over the interpolation cells
+in $[\sqrt2,s_*]$. The following strict lower bounds for both margins
+are checked with rational thresholds in every row.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Dimension and volume & Rows & Integral & Exterior & Upper bound on $s_*$\\
+\midrule
+$5$, bounded intervals & 4 & $0.015$ & $0.005$ & $32$\\
+$5$, unbounded interval & 1 & $0.077$ & $0.099$ & $8$\\
+$6$ & 14 & $0.00094$ & $0.00218$ & $32$\\
+$7$--$29$ & 23 & $0.032$ & $0.054$ & $8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $s\ge s_*$ the separate tail test proves $Y-z<0$.
+In~\eqref{eq:heatgap} the excess over $d-1$ is greater than
+$0.65$, $5$ and $12.5$ for $d=6,7,8$, respectively, including the
+bound for the omitted modes.
+
+The auxiliary radial model in the numerical script and the separate
+finite linear algebra calculations in \texttt{check\_forms.py} play
+no part in these comparisons.
 
 \paragraph{Author contributions and use of AI.}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
 
+\phantomsection
+\pdfbookmark[1]{References}{references}
 \begin{thebibliography}{99}
 \small
 \raggedright
 
 \bibitem{Bl}
-L. Blanchi (sponsor),
+L. Blanchi,
 \emph{Lower bounds for Dirichlet eigenvalues by transverse Fourier multipliers},
 \hexagon{2612.03994} (2026).
+
+\bibitem{BLL}
+H. J. Brascamp, E. H. Lieb and J. M. Luttinger,
+\href{https://doi.org/10.1016/0022-1236(74)90013-5}{\emph{A general rearrangement inequality for multiple integrals}},
+J. Funct. Anal. \textbf{17} (1974), no.~2, 227--237.
 
 \bibitem{Fone}
 N. Filonov,
@@ -598,12 +1881,17 @@ N. D. Filonov,
 \bibitem{FG}
 P. Freitas and M. Gama,
 \emph{On the (growing) gap between Dirichlet and Neumann eigenvalues},
-\arxiv{2405.18079} (2025).
+Indiana Univ. Math. J., to appear. \arxiv{2405.18079}.
 
 \bibitem{Fr}
 L. Friedlander,
 \href{https://doi.org/10.1007/BF00375590}{\emph{Some inequalities between Dirichlet and Neumann eigenvalues}},
 Arch. Rational Mech. Anal. \textbf{116} (1991), no.~2, 153--160.
+
+\bibitem{HS}
+E. M. Harrell II and J. Stubbe,
+\href{https://doi.org/10.1090/S0002-9947-97-01846-1}{\emph{On trace identities and universal eigenvalue estimates for some partial differential operators}},
+Trans. Amer. Math. Soc. \textbf{349} (1997), no.~5, 1797--1809.
 
 \bibitem{Le}
 L. V. H. Le,
@@ -625,7 +1913,6 @@ Y. Safarov,
 \href{https://doi.org/10.1007/978-3-0348-0537-7_17}{\emph{Lower bounds for the counting function of integral operators}},
 in \emph{Operator Theory, Pseudo-Differential Equations, and Mathematical Physics},
 Oper. Theory Adv. Appl. \textbf{228}, Birkh\"auser, 2013, 343--354.
-\arxiv{1308.4078}.
 
 \bibitem{FS}
 Yu. G. Safarov and N. D. Filonov,

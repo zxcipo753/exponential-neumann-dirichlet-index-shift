@@ -1,0 +1,39 @@
+{
+  "title": "An exponential Neumann–Dirichlet index shift on arbitrary bounded open sets",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publisher": "Zenodo",
+  "publication_date": "2026-12-26",
+  "version": "v2.0.0",
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every nonempty bounded open set Ω in ℝ<sup>d</sup>, every integer d ≥ 6 and every k ≥ 1, we prove μ<sub>k+d</sub>(Ω) ≤ λ<sub>k</sub>(Ω). Here μ<sub>j</sub> denotes the j-th Neumann min–max level of the Laplacian and λ<sub>k</sub> the k-th Dirichlet eigenvalue. No boundary regularity, connectivity or compactness of the Neumann form embedding is required.</p><p>For d ≥ 30 the shift is at least ⌈d exp((d − 30)/32)⌉. Together with the one-step comparison this proves Filonov’s exponential shift conjecture for every d ≥ 2 with constants C<sub>*</sub> = exp(−30/32) and α<sub>*</sub> = 1/32.</p><p>The new comparison in dimensions 6 through 29 combines a signed Fourier multiplier for the Dirichlet projection with transverse Neumann trial spaces. Both estimates involve the same radial Fourier probability. Projecting kernels on parallel spheres and using translation and rearrangement inequalities constrains this probability in the lowest dimensions.</p><p>In dimension five the shift is at least two for every index and at least j + 1 whenever j ≥ 1 is an integer and k ≥ 3200(7/5)<sup>5/2</sup>j<sup>6</sup>. In particular the shift by five holds for 2 ≤ k ≤ 4 and for k ≥ 30,396,951. In dimension four the shift by four holds at k = 2 and for k ≥ (9/4) · 10<sup>24</sup>.</p>",
+  "keywords": [
+    "Spectral geometry",
+    "Laplacian eigenvalues",
+    "Neumann–Dirichlet comparison",
+    "Fourier analysis",
+    "Interval arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/exponential-neumann-dirichlet-index-shift",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
