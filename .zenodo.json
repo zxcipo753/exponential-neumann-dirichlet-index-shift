@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publisher": "Zenodo",
   "publication_date": "2026-12-26",
-  "version": "v2.0.0",
+  "version": "3.0.0",
   "language": "eng",
   "license": "mit",
   "access_right": "open",
@@ -20,7 +20,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For every nonempty bounded open set Ω in ℝ<sup>d</sup>, every integer d ≥ 6 and every k ≥ 1, we prove μ<sub>k+d</sub>(Ω) ≤ λ<sub>k</sub>(Ω). Here μ<sub>j</sub> denotes the j-th Neumann min–max level of the Laplacian and λ<sub>k</sub> the k-th Dirichlet eigenvalue. No boundary regularity, connectivity or compactness of the Neumann form embedding is required.</p><p>For d ≥ 30 the shift is at least ⌈d exp((d − 30)/32)⌉. Together with the one-step comparison this proves Filonov’s exponential shift conjecture for every d ≥ 2 with constants C<sub>*</sub> = exp(−30/32) and α<sub>*</sub> = 1/32.</p><p>The new comparison in dimensions 6 through 29 combines a signed Fourier multiplier for the Dirichlet projection with transverse Neumann trial spaces. Both estimates involve the same radial Fourier probability. Projecting kernels on parallel spheres and using translation and rearrangement inequalities constrains this probability in the lowest dimensions.</p><p>In dimension five the shift is at least two for every index and at least j + 1 whenever j ≥ 1 is an integer and k ≥ 3200(7/5)<sup>5/2</sup>j<sup>6</sup>. In particular the shift by five holds for 2 ≤ k ≤ 4 and for k ≥ 30,396,951. In dimension four the shift by four holds at k = 2 and for k ≥ (9/4) · 10<sup>24</sup>.</p>",
+  "description": "<p>For every nonempty bounded open set Ω in ℝ<sup>d</sup>, every integer d ≥ 5 and every k ≥ 1, we prove μ<sub>k+d</sub>(Ω) ≤ λ<sub>k</sub>(Ω). Here μ<sub>j</sub> is the j-th Neumann min–max level of the Laplacian, starting with μ<sub>1</sub> = 0, and λ<sub>k</sub> is the k-th Dirichlet eigenvalue. We require no convexity, connectivity, boundary regularity or compactness of the Neumann form embedding.</p><p>The five-dimensional comparison now holds at every index. A lower bound for the order-two Riesz mean strengthens the heat trace estimate at small indices. We express the squared error of a signed radial multiplier as an integral against the Fourier measure that enters both spectral counts. Nine volume intervals connect the small-index estimates to a bound on the four largest eigenvalues of the plane-wave operator at large volume.</p><p>For d ≥ 30 the shift is at least ⌈d exp((d − 30)/32)⌉. Together with the one-step comparison this proves Filonov’s Conjecture 1.5 for all d ≥ 2 with constants C<sub>*</sub> = exp(−30/32) and α<sub>*</sub> = 1/32.</p><p>In dimension five the shift is also at least j + 1 for positive integers j and k ≥ 3200(7/5)<sup>5/2</sup>j<sup>6</sup>. In dimension four the shift by four holds for k = 2 and for k ≥ (9/4) · 10<sup>24</sup>.</p>",
   "keywords": [
     "Spectral geometry",
     "Laplacian eigenvalues",
